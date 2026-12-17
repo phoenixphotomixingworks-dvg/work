@@ -1608,6 +1608,7 @@
   let view='scroll';
   let workCategories=['All','Wedding','Pre-Wedding','Birthday','Aarthi','Naming Ceremony','House Warming Ceremony','Saree Ceremony','Baby Shower','Digital Paintings','Logo Designs','AI Works'];
   let selectedWorkCat='All';
+  let workCategoryManuallySelected=false, displayModeManuallySelected=false, visibilityManuallySelected=false;
   let slideIdx=0, slideTimer=null;
 
   /* ---- ADMIN PIN GATE + FIREBASE REALTIME DISPLAY SYNC ---- */
@@ -1659,9 +1660,9 @@
   }
   function setPublicVisibility(key,value){
     if(!Object.prototype.hasOwnProperty.call(PUBLIC_VISIBILITY_DEFAULTS,key))return;
-    publicVisibility[key]=!!value;applyPublicVisibility();
+    publicVisibility[key]=!!value;visibilityManuallySelected=true;applyPublicVisibility();
     try{localStorage.setItem('phoenixPublicVisibility',JSON.stringify(publicVisibility));}catch(e){}
-    scheduleFirebasePublish();
+    schedulePersistLocalDisplaySettings();scheduleFirebasePublish();
   }
   function currentDisplayTheme(){const classes=['light','party','nature','elegant','sunset','ocean','purple','rose','cyber','midnight','black'];for(const c of classes)if(document.body.classList.contains(c))return c;return 'dark';}
   const PUBLIC_DISPLAY_SETTING_IDS=['brandName','brandTag','yourName','designation','headColor','hdrSize','tagColor','yourNameColor','designationColor','nameAlign','tagAlign','desigAlign','yourNameAlign','logoSize','photoSize','textInput','dirSel','spdRange','textColor','txtSize','fontSel','weightSel','alignSel','textFx','scrollToggle','noScrollToggle','blinkToggle','blinkSpeed','glowToggle','glowColor','glowBlur','imgHeight','imgSpdRange','slideTime','slideFx','imgPresetSize','capAlign','imgCrop','imgDir','imgAnim','headerNameFx','headerLogoFx','festivalEnabled','festivalTitle','festivalSubtitle','festivalPosterUrl','festivalTickerText','festivalVideoUrl','clr-progress','clr-hold','clr-pending','clr-print','clr-done','trackerFont','trackerNameColor','trackerWorkColor','trackerSheetColor','trackerSheetsColor','trackerStartColor','trackerDueColor','trackerAmtColor','trackerDateTimeColor','boardFontSize','boardStyle','boardAutoScroll','boardScrollSpeed','sbDisplayStyle','sbDispSpeed','sbDispDur','sbYrFrom','sbYrTo','sbYrFromMain','sbYrToMain','posterSize','headAlign','clockOn','clockStyle','clockColor','bgAnim','lightFx','lightColor','lightInt','svcSize','svcSpdRange','svcColor','svcBlink'];
@@ -1809,12 +1810,12 @@
     if(!settings||typeof settings!=='object')return;
     const allowedThemes=['dark','light','party','nature','elegant','sunset','ocean','purple','rose','cyber','midnight','black'];
     if(typeof settings.theme==='string'&&allowedThemes.includes(settings.theme)){document.body.classList.remove(...allowedThemes.filter(t=>t!=='dark'));if(settings.theme!=='dark')document.body.classList.add(settings.theme);document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));const tb=document.querySelector('.theme-btn.t-'+settings.theme);if(tb)tb.classList.add('active');}
-    if(settings.visibility&&typeof settings.visibility==='object'){publicVisibility=Object.assign({},PUBLIC_VISIBILITY_DEFAULTS,settings.visibility);try{localStorage.setItem('phoenixPublicVisibility',JSON.stringify(publicVisibility));}catch(e){}applyPublicVisibility();}
+    if(settings.visibility&&typeof settings.visibility==='object'&&!visibilityManuallySelected){publicVisibility=Object.assign({},PUBLIC_VISIBILITY_DEFAULTS,settings.visibility);try{localStorage.setItem('phoenixPublicVisibility',JSON.stringify(publicVisibility));}catch(e){}applyPublicVisibility();}
     const controls=Object.assign({},settings.controls&&typeof settings.controls==='object'?settings.controls:{});
     if((Number(settings.settingsRevision)||0)<3&&controls.noScrollToggle!==true){controls.scrollToggle=true;controls.boardAutoScroll=true;}
     Object.keys(controls).forEach(id=>{const e=document.getElementById(id);if(!e)return;if(e.type==='checkbox')e.checked=!!controls[id];else if(e.type!=='file')e.value=String(controls[id]);});
-    if(typeof settings.view==='string'&&['scroll','grid','slide'].includes(settings.view))view=settings.view;
-    if(typeof settings.selectedWorkCategory==='string')selectedWorkCat=settings.selectedWorkCategory;
+    if(typeof settings.view==='string'&&['scroll','grid','slide'].includes(settings.view)&&!displayModeManuallySelected)view=settings.view;
+    if(typeof settings.selectedWorkCategory==='string'&&!workCategoryManuallySelected)selectedWorkCat=settings.selectedWorkCategory;
     if(settings.statusColors&&typeof settings.statusColors==='object'&&typeof statusColors==='object'){
       ['progress','hold','pending','print','done','uncollected'].forEach(k=>{const v=settings.statusColors[k];if(typeof v==='string'&&/^#[0-9a-f]{3,8}$/i.test(v))statusColors[k]=v;});
       try{localStorage.setItem('statusColors',JSON.stringify(statusColors));}catch(e){}
@@ -1828,7 +1829,7 @@
     safeCall(applyNameAlign);safeCall(applyTagAlign);safeCall(applyDesigAlign);safeCall(applyYourNameAlign);safeCall(applyHeadAlign);
     safeCall(applyLogoSize);safeCall(applyPhotoSize);safeCall(applyHeaderFx);safeCall(applyText);safeCall(applyTextGlow);
     safeCall(applyImgCrop);safeCall(applyImgDir);safeCall(applyImgAnim);safeCall(applySlideFx);safeCall(()=>startBgAnim(controls.bgAnim||'none'));safeCall(()=>startLightFx(controls.lightFx||'none'));
-    if(typeof settings.view==='string')safeCall(()=>setView(settings.view));
+    if(typeof settings.view==='string'&&!displayModeManuallySelected)safeCall(()=>setView(settings.view,true));
     safeCall(applyCapAlign);safeCall(updateClock);safeCall(toggleClock);safeCall(applyFestivalBanner);safeCall(applyFestivalTicker);
     safeCall(updateStatusColors);safeCall(applyTrackerFont);safeCall(applyTrackerColors);
     safeCall(renderSvcDisplay);safeCall(renderContact);safeCall(renderPublicStudioBoard);
@@ -1837,7 +1838,7 @@
     if(!p||typeof p!=='object')return;
     firebaseApplyInProgress=true;
     try{
-      if(p.publicVisibility&&typeof p.publicVisibility==='object'){publicVisibility=Object.assign({},PUBLIC_VISIBILITY_DEFAULTS,p.publicVisibility);try{localStorage.setItem('phoenixPublicVisibility',JSON.stringify(publicVisibility));}catch(e){}applyPublicVisibility();}
+      if(p.publicVisibility&&typeof p.publicVisibility==='object'&&!visibilityManuallySelected){publicVisibility=Object.assign({},PUBLIC_VISIBILITY_DEFAULTS,p.publicVisibility);try{localStorage.setItem('phoenixPublicVisibility',JSON.stringify(publicVisibility));}catch(e){}applyPublicVisibility();}
       if(p.displaySettings)applyPublicDisplaySettings(p.displaySettings);
       if(Array.isArray(p.services)){services=p.services.filter(x=>x&&x.name).map(x=>({name:String(x.name),img:String(x.img||'')}));renderSvcDisplay();}
       if(typeof p.studioName==='string'){const e=document.getElementById('brandName');if(e)e.value=p.studioName;const d=document.getElementById('dispName');if(d)d.textContent=p.studioName;}
@@ -2050,7 +2051,7 @@
     var tc=document.getElementById('workCatTabs'); if(!tc)return;
     tc.innerHTML=workCategories.map(function(c){return '<div class="wcat-tab'+(selectedWorkCat===c?' active':'')+'" onclick="selectWorkCat(\''+c.replace(/'/g,'')+'\')">'+c+'</div>';}).join('');
   }
-  function selectWorkCat(cat){ selectedWorkCat=cat; renderWorkCatTabs(); renderImages(); }
+  function selectWorkCat(cat){ if(typeof cat!=='string'||workCategories.indexOf(cat)<0)return; selectedWorkCat=cat; workCategoryManuallySelected=true; renderWorkCatTabs(); renderImages(); schedulePersistLocalDisplaySettings(); }
   function populateUploadCat(){
     var sel=document.getElementById('uploadCat'); if(!sel)return;
     sel.innerHTML=workCategories.filter(function(c){return c!=='All';}).map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
@@ -2101,8 +2102,10 @@
   document.getElementById('imgHeight').addEventListener('input',e=>{document.getElementById('imgHV').textContent=e.target.value;imgTrack.style.setProperty('--img-h',e.target.value+'px');});
 
   /* ---- VIEW ---- */
-  function setView(v){
+  function setView(v,fromSync){
+    if(!['scroll','grid','slide'].includes(v))return;
     view=v;
+    if(!fromSync){displayModeManuallySelected=true;schedulePersistLocalDisplaySettings();}
     document.querySelectorAll('.view-tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v));
     document.getElementById('vScroll').style.display=v==='scroll'?'block':'none';
     document.getElementById('vGrid').style.display=v==='grid'?'grid':'none';
@@ -2337,8 +2340,7 @@
     const fsWorkCheck=document.getElementById('visWorkGallery');
     const fsWorkVisible=fsWorkCheck?!!fsWorkCheck.checked:!!publicVisibility.work;
     const fullscreenImages=selectedWorkCat==='All'?images:images.filter(im=>im.category===selectedWorkCat);
-    const fsCategoryOptions=(Array.isArray(workCategories)?workCategories:['All']).map(cat=>`<option value="${escAttr(cat)}"${cat===selectedWorkCat?' selected':''}>${esc(cat)}</option>`).join('');
-    const fsWorkHeading=fsWorkVisible?`<section class="fs-work-gallery" aria-label="My Work Gallery"><div class="fs-gallery-toolbar"><div class="fs-gallery-heading">🖼️ My Work Gallery · ${esc(selectedWorkCat)} (${fullscreenImages.length})</div><label class="fs-gallery-filter-label">Category <select class="fs-gallery-filter" aria-label="Filter work photos by category" onchange="parent.selectWorkCat(this.value);parent.openFullscreen()">${fsCategoryOptions}</select></label></div>`:'';
+    const fsWorkHeading=fsWorkVisible?`<section class="fs-work-gallery" aria-label="My Work Gallery"><div class="fs-gallery-toolbar"><div class="fs-gallery-heading">🖼️ My Work Gallery · ${esc(selectedWorkCat)} (${fullscreenImages.length})</div></div>`:'';
     const fsWorkClose=fsWorkVisible?'</section>':'';
     let stageHtml='';
     if(fsWorkVisible&&view==='grid'&&fullscreenImages.length){
@@ -4352,7 +4354,7 @@ function renderSvcDisplay(){
   try{if(sessionStorage.getItem('phoenixAdminUnlocked')==='1'){document.body.classList.add('admin-unlocked');document.getElementById('adminLockNote').textContent='🔓 Admin unlocked for this tab · click Admin PIN to lock';document.getElementById('adminPinButton').textContent='🔓 Lock Admin';}}catch(e){}
   try{const savedVisibility=JSON.parse(localStorage.getItem('phoenixPublicVisibility')||'null');if(savedVisibility)publicVisibility=Object.assign({},PUBLIC_VISIBILITY_DEFAULTS,savedVisibility);}catch(e){}
   applyPublicVisibility();
-  try{const savedDisplaySettings=JSON.parse(localStorage.getItem('phoenixDisplaySettingsSnapshot')||'null');if(savedDisplaySettings){applyPublicDisplaySettings(savedDisplaySettings);persistLocalDisplaySettingsNow();refreshLiveDisplayNow();}}catch(e){console.warn('Saved display settings restore skipped',e);}
+  try{const savedDisplaySettings=JSON.parse(localStorage.getItem('phoenixDisplaySettingsSnapshot')||'null');if(savedDisplaySettings){applyPublicDisplaySettings(savedDisplaySettings);workCategoryManuallySelected=typeof savedDisplaySettings.selectedWorkCategory==='string';displayModeManuallySelected=typeof savedDisplaySettings.view==='string';visibilityManuallySelected=!!(savedDisplaySettings.visibility&&typeof savedDisplaySettings.visibility==='object');persistLocalDisplaySettingsNow();refreshLiveDisplayNow();}}catch(e){console.warn('Saved display settings restore skipped',e);}
   try{const dbu=localStorage.getItem('phoenixFirebaseDbUrl');if(dbu){document.getElementById('firebaseDbUrl').value=dbu;connectFirebaseDisplay();}}catch(e){}
   try{const fbSaved=JSON.parse(localStorage.getItem('phoenixFestivalBanner')||'null');if(fbSaved){document.getElementById('festivalEnabled').checked=!!fbSaved.enabled;document.getElementById('festivalTitle').value=fbSaved.title||'';document.getElementById('festivalSubtitle').value=fbSaved.subtitle||'';document.getElementById('festivalPosterUrl').value=fbSaved.posterUrl||'';document.getElementById('festivalVideoUrl').value=fbSaved.videoUrl||'';document.getElementById('festivalTickerText').value=fbSaved.tickerText||'✨ FESTIVAL SPECIAL OFFERS • HAPPY NEW YEAR • DESIGN & ALBUM SERVICES ✨';window.festivalPosterData=fbSaved.posterData||'';window.festivalVideoData=fbSaved.videoData||'';const vst=document.getElementById('festivalVideoStatus');if(vst)vst.textContent=window.festivalVideoData?'Saved MP4 ready for Firebase sync.':'No MP4 selected.';}}catch(e){}
   applyFestivalBanner();applyFestivalTicker();
@@ -4370,6 +4372,6 @@ function renderSvcDisplay(){
   <div class="admin-modal-card"><h2 id="adminPinTitle">🔐 Admin access</h2><p>Enter the Admin PIN to show editor and status panels.</p><input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Admin PIN" onkeydown="if(event.key==='Enter')submitAdminPin()"><div class="admin-modal-actions"><button type="button" onclick="submitAdminPin()">Unlock</button><button type="button" class="ghost" onclick="document.getElementById('adminPinModal').classList.remove('show')">Cancel</button></div><p class="hint">PIN hiding is a client-side convenience, not strong security. Protect sensitive data with Firebase rules and hosting access controls.</p></div>
 </div>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5de5c7c5ce93ae3',t:'MTc5NTI1MDEyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5de5c7c5ce93ae3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ac8f850b98a914',t:'MTc5NzQxMjI4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ac8f850b98a914',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b516b14e989c10',t:'MTc5NzUwMTcwOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b516b14e989c10',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b52c035a428b04',t:'MTc5NzUwMjU4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b52c035a428b04',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
