@@ -154,6 +154,7 @@
 
   /* ===== TEXT TICKER ===== */
   .ticker-wrap{ overflow:hidden; background: var(--ticker-bg); border-radius:12px; border:1px solid rgba(0,210,255,.3); padding:18px 0;}
+  .ticker-wrap.ticker-empty{display:none!important;}
   .ticker{ display:inline-block; white-space:nowrap; font-size: clamp(1rem,3.2vw,1.6rem); font-weight:700; padding-left:100%; animation: scroll-left 20s linear infinite;}
   .ticker span{ margin:0 30px; }
   body.no-scroll-selected #ticker,body.no-scroll-selected .img-track,body.no-scroll-selected #festivalTickerTrack,body.no-scroll-selected .public-dashboard-kanban{animation-play-state:paused!important;}
@@ -579,6 +580,36 @@
   .visibility-check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0;}
   .visibility-check{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid var(--panel-border);border-radius:10px;background:rgba(255,255,255,.045);cursor:pointer;}
   .visibility-check input{flex:0 0 auto;width:19px;height:19px;margin-top:2px;accent-color:#10b981;}
+  .panel h2.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .panel h2.section-heading::after{float:none;margin-left:auto;flex:0 0 auto;}
+  .admin-subsection-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 8px;padding:10px 12px;border:1px solid rgba(212,175,55,.55);border-radius:12px;background:linear-gradient(90deg,rgba(120,82,10,.22),rgba(255,215,0,.08));}
+  .admin-subsection-head h3{margin:0;color:#facc15;font-size:1rem;}
+  .section-switch{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;cursor:pointer;touch-action:manipulation;user-select:none;}
+  .section-switch input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;clip:rect(0,0,0,0)!important;overflow:hidden!important;}
+  .switch-pill{position:relative;display:inline-flex;align-items:center;min-width:176px;height:48px;padding:4px;border-radius:999px;background:linear-gradient(90deg,#991b1b,#dc2626);border:2px solid rgba(255,255,255,.24);box-shadow:0 3px 12px rgba(0,0,0,.28);transition:background .2s ease;}
+  .switch-pill::before{content:'';position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .2s ease;}
+  .switch-pill .switch-label{display:block;width:100%;padding-left:45px;padding-right:8px;color:#fff;font-size:.78rem;font-weight:900;text-align:center;white-space:nowrap;}
+  .switch-pill .switch-label::before{content:'👁️ SHOW ON LIVE SITE: OFF';}
+  .section-switch input:checked+.switch-pill{background:linear-gradient(90deg,#047857,#16a34a);}
+  .section-switch input:checked+.switch-pill::before{transform:translateX(126px);}
+  .section-switch input:checked+.switch-pill .switch-label{padding-left:8px;padding-right:45px;}
+  .section-switch input:checked+.switch-pill .switch-label::before{content:'👁️ SHOW ON LIVE SITE: ON';}
+  .section-switch input:focus-visible+.switch-pill{outline:3px solid #60a5fa;outline-offset:3px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .flipbook-showcase{max-width:1500px;margin:22px auto;padding:clamp(12px,2.5vw,24px);border:2px solid #d4af37;border-radius:20px;background:radial-gradient(ellipse at top,#3b2c0b 0%,#17120a 34%,#090909 100%);box-shadow:0 0 22px rgba(212,175,55,.25),inset 0 0 24px rgba(212,175,55,.08);}
+  .flipbook-showcase-title{text-align:center;color:#f8df91;font-family:'Bebas Neue','Poppins',sans-serif;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:1.5px;text-shadow:0 0 14px rgba(250,204,21,.3);margin:0 0 14px;}
+  .flipbook-slider-shell{position:relative;display:flex;align-items:center;gap:10px;}
+  .flipbook-slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 3px 18px;width:100%;overscroll-behavior-x:contain;}
+  .flipbook-card{flex:0 0 min(100%,760px);scroll-snap-align:center;min-width:0;padding:clamp(12px,2vw,20px);border:1px solid rgba(250,204,21,.65);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(0,0,0,.62));box-shadow:0 8px 24px rgba(0,0,0,.4);}
+  .flipbook-card h3{margin:0 0 5px;text-align:center;color:#ffedb5;font-size:clamp(1.1rem,3vw,1.6rem);overflow-wrap:anywhere;}
+  .flipbook-meta{display:flex;justify-content:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 12px;color:#f5deb0;font-size:.9rem;text-align:center;}
+  .flipbook-player{display:block;width:100%;aspect-ratio:16/9;min-height:220px;border:1px solid rgba(250,204,21,.35);border-radius:12px;background:#000;object-fit:contain;}
+  .flipbook-player iframe{width:100%;height:100%;border:0;border-radius:12px;background:#000;}
+  .flipbook-player video{display:block;width:100%;height:100%;object-fit:contain;background:#000;border-radius:12px;}
+  .flipbook-nav{flex:0 0 auto;width:46px;height:54px;padding:6px;border:1px solid #facc15;border-radius:12px;background:linear-gradient(145deg,#8a6a12,#302305);color:#fff3c4;font-size:1.5rem;font-weight:900;}
+  .flipbook-admin-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px;margin:8px 0;border:1px solid var(--panel-border);border-radius:10px;background:rgba(255,255,255,.04);}
+  .flipbook-admin-row .flipbook-admin-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  @media(max-width:600px){.switch-pill{min-width:166px;height:46px}.switch-pill::before{width:34px;height:34px}.section-switch input:checked+.switch-pill::before{transform:translateX(116px)}.section-switch input:checked+.switch-pill .switch-label{padding-right:42px}.switch-pill .switch-label{font-size:.72rem}.flipbook-slider-shell{gap:5px}.flipbook-nav{width:40px;height:48px}.flipbook-player{min-height:180px}}
 
 
   .public-dashboard-title{text-align:center;margin:0 0 14px;padding:14px 12px;border-radius:13px;background:linear-gradient(90deg,#2563eb,#06b6d4);color:#fff;font-family:'Bebas Neue','Noto Sans Kannada',sans-serif;font-size:clamp(1.25rem,3vw,2rem);letter-spacing:.07em;text-shadow:0 2px 8px rgba(0,0,0,.4);}
@@ -738,6 +769,10 @@
 
   <div class="thumb-strip" id="thumbStrip" style="display:none"></div>
   </div>
+  <section class="flipbook-showcase public-visibility-off" id="publicFlipbookShowcase" aria-label="3D Flipbook Album Showcase">
+    <h2 class="flipbook-showcase-title">📖 3D Flipbook Album Showcase</h2>
+    <div id="flipbookShowcaseContent"></div>
+  </section>
   <div class="contact-bar" id="contactBar" style="display:none"></div>
 </div>
 
@@ -777,8 +812,10 @@
   <p class="hint">Only checked sections appear on the public display. Uncheck a section to hide it; then use Firebase Sync → Publish Now to send the selection to all displays.</p>
   <div class="visibility-check-grid">
     <label class="visibility-check"><input type="checkbox" id="visStudioHeader" checked onchange="setPublicVisibility('header',this.checked)"><span>Show Studio Header &amp; Logo</span></label>
-    <label class="visibility-check"><input type="checkbox" id="visFestivalBanner" checked onchange="setPublicVisibility('festival',this.checked)"><span>Show Festival / Offer Full-Size Poster Ad (9:16 &amp; 16:9 auto-fit, zero crop)</span></label>
+    <label class="visibility-check"><input type="checkbox" id="visFestivalBanner" checked onchange="setPublicVisibility('festival',this.checked)"><span>Show Festival / Offer Poster</span></label>
+    <label class="visibility-check"><input type="checkbox" id="visFestivalVideo" checked onchange="setPublicVisibility('festivalVideo',this.checked)"><span>Show Banner Video (YouTube / Drive / MP4)</span></label>
     <label class="visibility-check"><input type="checkbox" id="visTextTicker" checked onchange="setPublicVisibility('ticker',this.checked)"><span>Show Scrolling Text Ticker</span></label>
+    <label class="visibility-check"><input type="checkbox" id="visFlipbookShowcase" checked onchange="setPublicVisibility('albumShowcase',this.checked)"><span>Show 3D Flipbook Album Showcase</span></label>
     <label class="visibility-check"><input type="checkbox" id="visWorkGallery" checked onchange="setPublicVisibility('work',this.checked)"><span>Show My Work Gallery (Scroll / Grid / Slideshow)</span></label>
     <label class="visibility-check"><input type="checkbox" id="visServices" onchange="setPublicVisibility('services',this.checked)"><span>Show My Services Section</span></label>
     <label class="visibility-check"><input type="checkbox" id="visStatusBoard" onchange="setPublicVisibility('status',this.checked)"><span>Show Studio Work Status Board (read-only cards; no phone numbers or rupee amounts)</span></label>
@@ -789,9 +826,9 @@
 
 <!-- ===== ADMIN: FESTIVAL / NEW YEAR BANNER ===== -->
 <div class="panel admin-only-panel" id="festivalAdminPanel">
-  <h2>🎉 Festival / New Year Poster &amp; Video Banner</h2>
+  <h2 class="section-heading"><span>🎉 Festival / Offer Poster</span><label class="section-switch" onclick="event.stopPropagation()"><input type="checkbox" id="sectionTogglePoster" checked onchange="setPublicVisibility('festival',this.checked)"><span class="switch-pill"><span class="switch-label"></span></span><span class="sr-only">Show Festival Poster on live site</span></label></h2>
   <div class="row">
-    <label style="display:flex;align-items:center;gap:8px;flex:0 0 auto"><input type="checkbox" id="festivalEnabled" checked style="width:18px;height:18px"> Show banner on public display</label>
+    <label style="display:flex;align-items:center;gap:8px;flex:0 0 auto"><input type="checkbox" id="festivalEnabled" checked style="width:18px;height:18px"> Enable Festival content (master)</label>
     <div><label>Banner title</label><input type="text" id="festivalTitle" value="🎉 Happy New Year!" maxlength="90"></div>
     <div><label>Subtitle / greeting</label><input type="text" id="festivalSubtitle" value="Wishing you joy, success &amp; beautiful memories" maxlength="180"></div>
   </div>
@@ -800,6 +837,7 @@
     <div><label>Upload poster (compressed for sync)</label><input type="file" id="festivalPosterFile" accept="image/*" style="display:block"></div>
   </div>
   <div style="margin-top:10px"><label>Scrolling festival / offer ticker text</label><input type="text" id="festivalTickerText" value="✨ FESTIVAL SPECIAL OFFERS • HAPPY NEW YEAR • DESIGN &amp; ALBUM SERVICES ✨" maxlength="240"></div>
+  <div class="admin-subsection-head"><h3>🎬 Banner Video (YouTube / Google Drive / MP4)</h3><label class="section-switch" onclick="event.stopPropagation()"><input type="checkbox" id="sectionToggleFestivalVideo" checked onchange="setPublicVisibility('festivalVideo',this.checked)"><span class="switch-pill"><span class="switch-label"></span></span><span class="sr-only">Show Banner Video on live site</span></label></div>
   <div class="row" style="margin-top:10px">
     <div><label>YouTube / Shorts link or hosted video URL</label><input type="url" id="festivalVideoUrl" placeholder="YouTube, MP4, or Google Drive video share link"></div>
     <div><label>Upload direct MP4 short video (max 4 MB)</label><input type="file" id="festivalVideoFile" accept="video/mp4,.mp4" style="display:block"><span class="hint" id="festivalVideoStatus">No MP4 selected.</span></div>
@@ -808,9 +846,25 @@
   <button type="button" onclick="applyFestivalBanner();publishFirebaseDisplay()">✨ Preview &amp; Sync Banner</button>
 </div>
 
+<!-- ===== ADMIN: 3D FLIPBOOK ALBUM SHOWCASE ===== -->
+<div class="panel admin-only-panel" id="flipbookAdminPanel">
+  <h2 class="section-heading"><span>📖 3D Flipbook Album Showcase</span><label class="section-switch" onclick="event.stopPropagation()"><input type="checkbox" id="sectionToggleFlipbook" checked onchange="setPublicVisibility('albumShowcase',this.checked)"><span class="switch-pill"><span class="switch-label"></span></span><span class="sr-only">Show Flipbook Showcase on live site</span></label></h2>
+  <p class="hint">Add a YouTube/Shorts, Google Drive share, or direct MP4 video link. The showcase appears on the live site when enabled and at least one flipbook is saved.</p>
+  <div class="grid2">
+    <div><label for="flipbookVideoUrl">Video Link</label><input type="url" id="flipbookVideoUrl" placeholder="YouTube, Shorts, Drive share, or direct .mp4 URL"></div>
+    <div><label for="flipbookCouple">Couple Name</label><input type="text" id="flipbookCouple" placeholder="Karthik ❤️ Kavya" maxlength="120"></div>
+    <div><label for="flipbookProgram">Program Name</label><input type="text" id="flipbookProgram" placeholder="Wedding Ceremony" maxlength="120"></div>
+    <div><label for="flipbookPhotographer">Photographer / Name</label><input type="text" id="flipbookPhotographer" placeholder="Studio or photographer name" maxlength="120"></div>
+    <div><label for="flipbookDate">Event Date</label><input type="date" id="flipbookDate"></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button id="flipbookSaveButton" type="button" onclick="saveFlipbookFromForm()">＋ Add 3D Flipbook</button><button id="flipbookCancelButton" class="ghost" type="button" onclick="cancelFlipbookEdit()" style="display:none">Cancel Edit</button></div>
+  <div id="flipbookEditorStatus" class="hint" aria-live="polite"></div>
+  <div id="flipbookAdminList" aria-live="polite"></div>
+</div>
+
 <!-- ===== BRANDING ===== -->
 <div class="panel">
-  <h2>🏷️ Branding (Logo + Name + Contact)</h2>
+  <h2 class="section-heading"><span>🏷️ Studio Header &amp; Logo · Branding &amp; Contact</span><label class="section-switch" onclick="event.stopPropagation()"><input type="checkbox" id="sectionToggleHeader" checked onchange="setPublicVisibility('header',this.checked)"><span class="switch-pill"><span class="switch-label"></span></span><span class="sr-only">Show Studio Header and Logo on live site</span></label></h2>
   <div class="grid2">
     <div>
       <label>Display Title / Studio Name</label>
@@ -929,7 +983,7 @@
 
 <!-- ===== TEXT ===== -->
 <div class="panel">
-  <h2>📝 Scrolling Text</h2>
+  <h2 class="section-heading"><span>📝 Scrolling Text Ticker</span><label class="section-switch" onclick="event.stopPropagation()"><input type="checkbox" id="sectionToggleTicker" checked onchange="setPublicVisibility('ticker',this.checked)"><span class="switch-pill"><span class="switch-label"></span></span><span class="sr-only">Show Scrolling Ticker on live site</span></label></h2>
   <textarea id="textInput" placeholder="Scrolling text...">🎨 Graphic Design • Album Design • Logo Work • Posters • Wedding Cards</textarea>
   <div class="emoji-bar">
     <div class="hint">➕ Tap emoji to add to text:</div>
@@ -1032,7 +1086,7 @@
 
 <!-- ===== IMAGES ===== -->
 <div class="panel">
-  <h2>🖼️ My Work — Add UNLIMITED Images</h2>
+  <h2 class="section-heading"><span>🖼️ My Work Gallery — Add UNLIMITED Images</span><label class="section-switch" onclick="event.stopPropagation()"><input type="checkbox" id="sectionToggleWork" checked onchange="setPublicVisibility('work',this.checked)"><span class="switch-pill"><span class="switch-label"></span></span><span class="sr-only">Show Work Gallery on live site</span></label></h2>
   <div class="row">
     <input type="url" id="imgInput" placeholder="Paste image URL or Google Drive share link" style="flex:2">
     <button onclick="addImage()">+ Add URL</button>
@@ -1115,8 +1169,8 @@
 </div>
 
 <!-- ===== STUDIO WORK STATUS ===== -->
-<div class="panel">
-  <h2>📋 Studio Work Status</h2>
+<div class="panel" id="studioStatusAdminPanel">
+  <h2 class="section-heading"><span>📋 Studio Work Status Board</span><label class="section-switch" onclick="event.stopPropagation()"><input type="checkbox" id="sectionToggleStatus" onchange="setPublicVisibility('status',this.checked)"><span class="switch-pill"><span class="switch-label"></span></span><span class="sr-only">Show Studio Work Status Board on live site</span></label></h2>
   <p class="hint">Album design work status: 🟢 In Progress (ಮಾಡುತ್ತಿದ್ದೇನೆ) · 🔵 Next Work · ✅ Completed</p>
   <div class="row" style="margin:8px 0;padding:8px 12px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);border-radius:10px;gap:8px;align-items:center">
     <label style="margin:0;font-size:.8rem;font-weight:700;color:#c4b5fd">📅 Uncollected Year Range:</label>
@@ -1612,6 +1666,8 @@
   const drop=document.getElementById('drop');
   const fileInput=document.getElementById('fileInput');
   let images=[];
+  let flipbooks=[];
+  let editingFlipbookId='';
   let logo='';
   window.festivalPosterMobileReady=!!window.festivalPosterMobileReady;
   let view='scroll';
@@ -1670,13 +1726,14 @@
   function normalizeFirebaseUrl(raw){return String(raw||'').trim().replace(/\/+$/,'');}
   function firebaseUrl(){const raw=normalizeFirebaseUrl((document.getElementById('firebaseDbUrl')||{}).value||localStorage.getItem('phoenixFirebaseDbUrl')||'');return !raw||/^https?:\/\/firebaseio\.com$/i.test(raw)?DEFAULT_FIREBASE_URL:raw;}
   function setFirebaseStatus(text,ok){const e=document.getElementById('firebaseSyncStatus');if(e){e.textContent=text;e.style.color=ok?'#34d399':'#fbbf24';}}
-  const PUBLIC_VISIBILITY_DEFAULTS={header:true,festival:true,ticker:true,work:true,services:false,status:false,contacts:true};
+  const PUBLIC_VISIBILITY_DEFAULTS={header:true,festival:true,festivalVideo:true,ticker:true,work:true,albumShowcase:true,services:false,status:false,contacts:true};
   let publicVisibility=Object.assign({},PUBLIC_VISIBILITY_DEFAULTS);
   function applyPublicVisibility(){
-    const bind={header:['publicStudioHeader'],festival:['festivalBanner','festivalTickerWrap'],ticker:['publicTextTicker'],work:['publicWorkGallery'],services:['svcDisplayWrap'],status:['publicStatusBoard'],contacts:['contactBar']};
+    const bind={header:['publicStudioHeader'],festival:[],festivalVideo:[],ticker:['publicTextTicker'],work:['publicWorkGallery'],albumShowcase:['publicFlipbookShowcase'],services:['svcDisplayWrap'],status:['publicStatusBoard'],contacts:['contactBar']};
     Object.keys(PUBLIC_VISIBILITY_DEFAULTS).forEach(key=>{
-      const check=document.getElementById(({header:'visStudioHeader',festival:'visFestivalBanner',ticker:'visTextTicker',work:'visWorkGallery',services:'visServices',status:'visStatusBoard',contacts:'visContactBar'})[key]);
+      const check=document.getElementById(({header:'visStudioHeader',festival:'visFestivalBanner',festivalVideo:'visFestivalVideo',ticker:'visTextTicker',work:'visWorkGallery',albumShowcase:'visFlipbookShowcase',services:'visServices',status:'visStatusBoard',contacts:'visContactBar'})[key]);
       if(check)check.checked=!!publicVisibility[key];
+      const sectionCheck=document.getElementById(({header:'sectionToggleHeader',festival:'sectionTogglePoster',festivalVideo:'sectionToggleFestivalVideo',ticker:'sectionToggleTicker',work:'sectionToggleWork',albumShowcase:'sectionToggleFlipbook',status:'sectionToggleStatus'})[key]);if(sectionCheck)sectionCheck.checked=!!publicVisibility[key];
       (bind[key]||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('public-visibility-off',!publicVisibility[key]);});
     });
   }
@@ -1684,7 +1741,9 @@
     if(!Object.prototype.hasOwnProperty.call(PUBLIC_VISIBILITY_DEFAULTS,key))return;
     publicVisibility[key]=!!value;visibilityManuallySelected=true;applyPublicVisibility();
     try{localStorage.setItem('phoenixPublicVisibility',JSON.stringify(publicVisibility));}catch(e){}
-    schedulePersistLocalDisplaySettings();scheduleFirebasePublish();
+    if(key==='festival'||key==='festivalVideo'){applyFestivalBanner();applyFestivalTicker();}
+    if(key==='albumShowcase')renderFlipbookShowcase();
+    scheduleLiveDisplayRefresh();schedulePersistLocalDisplaySettings();scheduleFirebasePublish();
   }
   function currentDisplayTheme(){const classes=['light','party','nature','elegant','sunset','ocean','purple','rose','cyber','midnight','black'];for(const c of classes)if(document.body.classList.contains(c))return c;return 'dark';}
   const PUBLIC_DISPLAY_SETTING_IDS=['brandName','brandTag','yourName','designation','headColor','hdrSize','tagColor','yourNameColor','designationColor','nameAlign','tagAlign','desigAlign','yourNameAlign','logoSize','photoSize','textInput','dirSel','spdRange','textColor','txtSize','fontSel','weightSel','alignSel','textFx','scrollToggle','noScrollToggle','blinkToggle','blinkSpeed','glowToggle','glowColor','glowBlur','imgHeight','imgSpdRange','slideTime','slideFx','imgPresetSize','capAlign','imgCrop','imgDir','imgAnim','headerNameFx','headerLogoFx','festivalEnabled','festivalTitle','festivalSubtitle','festivalPosterUrl','festivalTickerText','festivalVideoUrl','clr-progress','clr-hold','clr-pending','clr-print','clr-done','trackerFont','trackerNameColor','trackerWorkColor','trackerSheetColor','trackerSheetsColor','trackerStartColor','trackerDueColor','trackerAmtColor','trackerDateTimeColor','boardFontSize','boardStyle','boardAutoScroll','boardScrollSpeed','sbDisplayStyle','sbDispSpeed','sbDispDur','sbYrFrom','sbYrTo','sbYrFromMain','sbYrToMain','posterSize','headAlign','clockOn','clockStyle','clockColor','bgAnim','lightFx','lightColor','lightInt','svcSize','svcSpdRange','svcColor','svcBlink'];
@@ -1699,9 +1758,21 @@
     scrollingText:(document.getElementById('textInput')||{}).value||'',theme:currentDisplayTheme(),displaySettings:capturePublicDisplaySettings(),
     services:(Array.isArray(services)?services:[]).map(x=>({name:String(x.name||''),img:String(x.img||'')})),
     workImages:(Array.isArray(images)?images.filter(isActualWorkPhoto):[]).map(im=>({src:String(im.src||''),caption:String(im.caption||''),category:String(im.category||'All'),mobileReady:!!im.mobileReady})), 
-    studioStatus:(typeof studios!=='undefined'&&Array.isArray(studios)?studios:[]).map(st=>({id:String(st.id||''),name:String(st.name||''),work:String(st.work||''),sheet:String(st.sheet||''),sheets:String(st.sheets||''),status:String(st.status||'progress'),pmt:String(st.pmt||''),delivery:String(st.delivery||''),blink:!!st.blink})), 
+    studioStatus:(typeof studios!=='undefined'&&Array.isArray(studios)?studios:[]).map(st=>({id:String(st.id||''),name:String(st.name||''),work:String(st.work||''),sheet:String(st.sheet||''),sheets:String(st.sheets||''),status:String(st.status||'progress'),pmt:String(st.pmt||''),delivery:String(st.delivery||''),blink:!!st.blink})),
+    flipbooks:(Array.isArray(flipbooks)?flipbooks:[]).map(f=>({id:String(f.id||''),videoUrl:String(f.videoUrl||''),couple:String(f.couple||''),program:String(f.program||''),photographer:String(f.photographer||''),eventDate:String(f.eventDate||'')})),
     festivalBanner:{enabled:!!((document.getElementById('festivalEnabled')||{}).checked),title:(document.getElementById('festivalTitle')||{}).value||'',subtitle:(document.getElementById('festivalSubtitle')||{}).value||'',posterUrl:normalizeGoogleDriveImageUrl((document.getElementById('festivalPosterUrl')||{}).value||''),posterData:window.festivalPosterData||'',posterMobileReady:!!window.festivalPosterMobileReady,videoUrl:(document.getElementById('festivalVideoUrl')||{}).value||'',videoData:window.festivalVideoData||'',tickerText:(document.getElementById('festivalTickerText')||{}).value||''}
   };}
+  function makeFlipbookId(){return 'flipbook-'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9));}
+  function loadFlipbooks(){try{const data=JSON.parse(localStorage.getItem('phoenixFlipbooks')||'[]');flipbooks=Array.isArray(data)?data.filter(f=>f&&f.videoUrl).map(f=>({id:String(f.id||makeFlipbookId()),videoUrl:String(f.videoUrl||''),couple:String(f.couple||''),program:String(f.program||''),photographer:String(f.photographer||''),eventDate:String(f.eventDate||'')})):[];}catch(e){flipbooks=[];}}
+  function flipbookMediaMarkup(f){const raw=String(f.videoUrl||'').trim(),yt=getYouTubeEmbedUrl(raw),drive=googleDrivePreviewUrl(raw),src=yt||drive;if(src)return '<iframe class="flipbook-player" src="'+escAttr(src)+'" title="'+escAttr((f.couple||'Album')+' flipbook video')+'" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';if(/^data:video\//i.test(raw)||/\.mp4(?:$|[?#])/i.test(raw))return '<video class="flipbook-player" src="'+escAttr(raw)+'" controls playsinline preload="metadata"></video>';return '<div class="flipbook-player" style="display:grid;place-items:center;padding:20px;color:#fde68a;text-align:center">Video link not recognized. Use YouTube, Google Drive, or a direct MP4 URL.</div>';}
+  function renderFlipbookAdminList(){const root=document.getElementById('flipbookAdminList');if(!root)return;if(!root.dataset.bound){root.dataset.bound='1';root.addEventListener('click',ev=>{const b=ev.target.closest('[data-flipbook-action]');if(!b)return;const id=b.getAttribute('data-id')||'';if(b.dataset.flipbookAction==='edit')editFlipbook(id);else if(b.dataset.flipbookAction==='delete')deleteFlipbook(id);});}root.innerHTML=flipbooks.length?flipbooks.map(f=>'<div class="flipbook-admin-row"><div><b>'+esc(f.couple||'Album')+'</b><div class="hint">'+esc(f.program||'')+(f.eventDate?' · '+esc(f.eventDate):'')+'</div></div><div class="flipbook-admin-actions"><button type="button" class="ghost" data-flipbook-action="edit" data-id="'+escAttr(f.id)+'">✏️ Edit</button><button type="button" class="danger" data-flipbook-action="delete" data-id="'+escAttr(f.id)+'">🗑 Delete</button></div></div>').join(''):'<p class="hint">No flipbooks added yet.</p>';}
+  function renderFlipbookShowcase(){const section=document.getElementById('publicFlipbookShowcase'),root=document.getElementById('flipbookShowcaseContent');if(!section||!root)return;const rows=Array.isArray(flipbooks)?flipbooks:[];section.style.display=(publicVisibility.albumShowcase&&rows.length)?'':'none';if(!rows.length){root.innerHTML='';return;}root.innerHTML='<div class="flipbook-slider-shell">'+(rows.length>1?'<button type="button" class="flipbook-nav" aria-label="Previous flipbook" onclick="scrollFlipbooks(-1)">‹</button>':'')+'<div class="flipbook-slider" id="flipbookSlider">'+rows.map(f=>'<article class="flipbook-card"><h3>'+esc(f.couple||'Album Showcase')+'</h3><div class="flipbook-meta">'+(f.program?'<span>🎉 Program: '+esc(f.program)+'</span>':'')+(f.eventDate?'<span>📅 '+esc(f.eventDate)+'</span>':'')+(f.photographer?'<span>📸 Name: '+esc(f.photographer)+'</span>':'')+'</div>'+flipbookMediaMarkup(f)+'</article>').join('')+'</div>'+(rows.length>1?'<button type="button" class="flipbook-nav" aria-label="Next flipbook" onclick="scrollFlipbooks(1)">›</button>':'')+'</div>';}
+  function scrollFlipbooks(direction){const slider=document.getElementById('flipbookSlider');if(slider)slider.scrollBy({left:direction*Math.max(260,slider.clientWidth*.86),behavior:'smooth'});}
+  function clearFlipbookForm(){['flipbookVideoUrl','flipbookCouple','flipbookProgram','flipbookPhotographer','flipbookDate'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});editingFlipbookId='';const save=document.getElementById('flipbookSaveButton'),cancel=document.getElementById('flipbookCancelButton');if(save)save.textContent='＋ Add 3D Flipbook';if(cancel)cancel.style.display='none';}
+  function cancelFlipbookEdit(){clearFlipbookForm();const status=document.getElementById('flipbookEditorStatus');if(status)status.textContent='Edit cancelled.';}
+  function saveFlipbookFromForm(){const videoUrl=(document.getElementById('flipbookVideoUrl')||{}).value.trim(),couple=(document.getElementById('flipbookCouple')||{}).value.trim(),program=(document.getElementById('flipbookProgram')||{}).value.trim(),photographer=(document.getElementById('flipbookPhotographer')||{}).value.trim(),eventDate=(document.getElementById('flipbookDate')||{}).value;if(!videoUrl){alert('Add a YouTube, Google Drive, or direct MP4 video link first.');return;}if(!couple&&!program){alert('Enter a couple name or program name.');return;}const record={id:editingFlipbookId||makeFlipbookId(),videoUrl,couple,program,photographer,eventDate};const index=flipbooks.findIndex(f=>f.id===editingFlipbookId);if(index>=0)flipbooks[index]=record;else flipbooks.push(record);try{localStorage.setItem('phoenixFlipbooks',JSON.stringify(flipbooks));}catch(e){}clearFlipbookForm();renderFlipbookAdminList();renderFlipbookShowcase();scheduleLiveDisplayRefresh();schedulePersistLocalDisplaySettings();scheduleFirebasePublish();const status=document.getElementById('flipbookEditorStatus');if(status)status.textContent='✅ Flipbook saved and queued for Firebase sync.';}
+  function editFlipbook(id){const f=flipbooks.find(x=>x.id===id);if(!f)return;editingFlipbookId=id;document.getElementById('flipbookVideoUrl').value=f.videoUrl;document.getElementById('flipbookCouple').value=f.couple;document.getElementById('flipbookProgram').value=f.program;document.getElementById('flipbookPhotographer').value=f.photographer;document.getElementById('flipbookDate').value=f.eventDate;document.getElementById('flipbookSaveButton').textContent='💾 Save Flipbook';document.getElementById('flipbookCancelButton').style.display='';document.getElementById('flipbookVideoUrl').scrollIntoView({behavior:'smooth',block:'center'});}
+  function deleteFlipbook(id){const f=flipbooks.find(x=>x.id===id);if(!f||!confirm('Delete this flipbook showcase item?'))return;flipbooks=flipbooks.filter(x=>x.id!==id);try{localStorage.setItem('phoenixFlipbooks',JSON.stringify(flipbooks));}catch(e){}renderFlipbookAdminList();renderFlipbookShowcase();scheduleFirebasePublish();scheduleLiveDisplayRefresh();}
   function openFestivalPosterFullscreen(src){
     const modal=document.getElementById('festivalPosterZoom'),img=document.getElementById('festivalPosterZoomImage');if(!modal||!img)return;
     img.src=src;modal.classList.add('show');modal.setAttribute('aria-hidden','false');
@@ -1726,20 +1797,20 @@
     const subtitle=((document.getElementById('festivalSubtitle')||{}).value||'').trim();
     const poster=(window.festivalPosterData||'')||normalizeGoogleDriveImageUrl(((document.getElementById('festivalPosterUrl')||{}).value||'').trim());
     const video=((document.getElementById('festivalVideoUrl')||{}).value||'').trim(),videoData=window.festivalVideoData||'',embeddedVideo=videoData?'':(getYouTubeEmbedUrl(video)||googleDrivePreviewUrl(video));
+    const posterOn=!!publicVisibility.festival,videoOn=!!publicVisibility.festivalVideo,showVideo=enabled&&videoOn&&!!(videoData||video),showPoster=enabled&&posterOn&&!!poster;
     try{localStorage.setItem('phoenixFestivalBanner',JSON.stringify({enabled,title,subtitle,posterUrl:normalizeGoogleDriveImageUrl((document.getElementById('festivalPosterUrl')||{}).value||''),posterData:window.festivalPosterData||'',posterMobileReady:!!window.festivalPosterMobileReady,videoUrl:video,videoData,tickerText:(document.getElementById('festivalTickerText')||{}).value||''}));}catch(e){const st=document.getElementById('festivalVideoStatus');if(st&&videoData)st.textContent='MP4 loaded for this session; local storage is full.';}
-    box.innerHTML='';box.classList.toggle('show',enabled&&(!!title||!!subtitle||!!poster||!!video||!!videoData));box.classList.toggle('has-youtube-video',!!embeddedVideo);applyFestivalTicker();
-    if(!enabled||!box.classList.contains('show'))return;
-    if(videoData||video){if(embeddedVideo){const f=document.createElement('iframe');f.className='festival-video-frame';f.src=embeddedVideo;f.title='Festival / offer video';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.loading='lazy';box.appendChild(f);}else{const v=document.createElement('video');v.src=videoData||video;v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');box.appendChild(v);}}
-    else if(poster){const im=document.createElement('img');im.className='festival-poster';im.src=poster;im.alt='Festival poster — click to view full screen';im.title='Click to view full screen';im.addEventListener('click',()=>openFestivalPosterFullscreen(im.src));box.appendChild(im);}
-    const copy=document.createElement('div');copy.className='festival-copy';
-    const h=document.createElement('div');h.className='festival-title';h.textContent=title;copy.appendChild(h);
-    const sub=document.createElement('div');sub.className='festival-subtitle';sub.textContent=subtitle;copy.appendChild(sub);box.appendChild(copy);
+    const showCopy=enabled&&(posterOn||videoOn)&&(!!title||!!subtitle),hasBanner=showVideo||showPoster||showCopy;
+    box.innerHTML='';box.classList.toggle('show',hasBanner);box.classList.toggle('has-youtube-video',showVideo);applyFestivalTicker();
+    if(!hasBanner)return;
+    if(showVideo){if(embeddedVideo){const f=document.createElement('iframe');f.className='festival-video-frame';f.src=embeddedVideo;f.title='Festival / offer video';f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.loading='lazy';box.appendChild(f);}else{const v=document.createElement('video');v.className='festival-video-frame';v.src=videoData||video;v.controls=true;v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');box.appendChild(v);}}
+    else if(showPoster){const im=document.createElement('img');im.className='festival-poster';im.src=poster;im.alt='Festival poster — click to view full screen';im.title='Click to view full screen';im.addEventListener('click',()=>openFestivalPosterFullscreen(im.src));box.appendChild(im);}
+    if(showCopy){const copy=document.createElement('div');copy.className='festival-copy';const h=document.createElement('div');h.className='festival-title';h.textContent=title;copy.appendChild(h);const sub=document.createElement('div');sub.className='festival-subtitle';sub.textContent=subtitle;copy.appendChild(sub);box.appendChild(copy);}
   }
   function applyFestivalTicker(){
     const wrap=document.getElementById('festivalTickerWrap'),track=document.getElementById('festivalTickerTrack');if(!wrap||!track)return;
     const enabled=!!((document.getElementById('festivalEnabled')||{}).checked);
     const text=((document.getElementById('festivalTickerText')||{}).value||'').trim();
-    wrap.classList.toggle('show',enabled&&!!text);
+    wrap.classList.toggle('show',enabled&&(!!publicVisibility.festival||!!publicVisibility.festivalVideo)&&!!text);
     track.textContent=text?('✦  '+text+'  ✦     •     ✦  '+text+'  ✦     •     '):'';
   }
   function publicPaymentState(st){
@@ -1874,6 +1945,7 @@
       if(typeof p.logo==='string'){logo=p.logo;const d=document.getElementById('dispLogo');if(d){d.src=logo;d.style.display=logo?'block':'none';}}
       if(typeof p.scrollingText==='string'){const e=document.getElementById('textInput');if(e)e.value=p.scrollingText;applyText();}
       if(Array.isArray(p.workImages)){images=p.workImages.filter(im=>im&&typeof im.src==='string').map(im=>({src:im.src,caption:String(im.caption||''),category:String(im.category||'All'),mobileReady:!!im.mobileReady}));renderImages();}
+      if(Array.isArray(p.flipbooks)){flipbooks=p.flipbooks.filter(f=>f&&f.videoUrl).map(f=>({id:String(f.id||makeFlipbookId()),videoUrl:String(f.videoUrl||''),couple:String(f.couple||''),program:String(f.program||''),photographer:String(f.photographer||''),eventDate:String(f.eventDate||'')}));try{localStorage.setItem('phoenixFlipbooks',JSON.stringify(flipbooks));}catch(e){}renderFlipbookAdminList();renderFlipbookShowcase();}
       if(Array.isArray(p.studioStatus)){window.publicStudioRows=p.studioStatus.filter(st=>st&&st.name).map(st=>({id:String(st.id||''),name:String(st.name),work:String(st.work||''),sheet:String(st.sheet||''),sheets:String(st.sheets||''),status:String(st.status||'progress'),pmt:String(st.pmt||''),delivery:String(st.delivery||''),blink:!!st.blink}));if((document.body.classList.contains('admin-unlocked')||firebaseAdminFetchApplying)&&!firebaseLocalDirty)mergeAdminStudioRows(p.studioStatus);renderPublicStudioBoard();}
       if(typeof p.theme==='string'){document.body.classList.remove('light','party','nature','elegant','sunset','ocean','purple','rose','cyber','midnight','black');if(p.theme!=='dark'&&['light','party','nature','elegant','sunset','ocean','purple','rose','cyber','midnight','black'].indexOf(p.theme)>=0)document.body.classList.add(p.theme);document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));const tb=document.querySelector('.theme-btn.t-'+(p.theme==='dark'?'dark':p.theme));if(tb)tb.classList.add('active');}
       if(p.festivalBanner){const f=p.festivalBanner;const set=(id,v)=>{const e=document.getElementById(id);if(e&&v!==undefined)e.value=v;};const enabled=document.getElementById('festivalEnabled');if(enabled&&f.enabled!==undefined)enabled.checked=!!f.enabled;set('festivalTitle',f.title);set('festivalSubtitle',f.subtitle);set('festivalPosterUrl',normalizeGoogleDriveImageUrl(f.posterUrl||''));set('festivalVideoUrl',f.videoUrl);set('festivalTickerText',f.tickerText);if(typeof f.posterData==='string')window.festivalPosterData=f.posterData;window.festivalPosterMobileReady=!!f.posterMobileReady;window.festivalVideoData=typeof f.videoData==='string'?f.videoData:'';const videoStatus=document.getElementById('festivalVideoStatus');if(videoStatus)videoStatus.textContent=window.festivalVideoData?'MP4 loaded from Firebase.':'No MP4 selected.';applyFestivalBanner();applyFestivalTicker();}
@@ -1960,7 +2032,8 @@
   /* ---- TEXT ---- */
 
   function applyText(){
-    let raw=document.getElementById('textInput').value.trim()||'Type text above ✍️';
+    const raw=(document.getElementById('textInput').value||'').trim();
+    const wrap=document.getElementById('publicTextTicker');if(wrap)wrap.classList.toggle('ticker-empty',!raw);
     const lines=raw.split(/\n+/).map(s=>s.trim()).filter(Boolean);
     const dir=document.getElementById('dirSel').value, speed=document.getElementById('spdRange').value;
     ticker.style.animation='none'; void ticker.offsetWidth;
@@ -1972,7 +2045,6 @@
       const chars=esc(l).split('').map((c,i)=>'<span class="tfx-char tfx-'+fx+'" style="animation-delay:'+((i*0.05)%1.5)+'s">'+(c===' '?'&nbsp;':c)+'</span>').join('');
       return '<span class="emoji">✨</span><span>'+chars+'</span>';
     }).join('');
-    if(!html) html=`<span class="emoji">✨</span><span>${esc(raw)}</span>`;
     ticker.innerHTML=html;
     const scrollOn=document.getElementById('scrollToggle').checked;
     const blinkOn=document.getElementById('blinkToggle').checked;
@@ -2026,7 +2098,7 @@
     applyText();
   }
   function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-  function escAttr(s){return (s||'').replace(/"/g,'&quot;');}
+  function escAttr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;');}
   document.getElementById('spdRange').addEventListener('input',e=>{document.getElementById('spdVal').textContent=e.target.value;applyText();});
   document.getElementById('dirSel').addEventListener('change',applyText);
   let scrollSfx='';
@@ -2311,7 +2383,7 @@
 
   /* ---- FULLSCREEN ---- */
   function openFullscreen(){
-    const raw=document.getElementById('textInput').value.trim()||'Welcome to my portfolio — Graphic & Album Design';
+    const raw=(document.getElementById('textInput').value||'').trim();
     const dir=document.getElementById('dirSel').value, spd=document.getElementById('spdRange').value;
     const theme=['light','party','nature','elegant','sunset','ocean','purple','rose','cyber','midnight','black'].find(c=>document.body.classList.contains(c))||'dark';
     const name=document.getElementById('brandName').value||'MY STUDIO';
@@ -2391,10 +2463,11 @@
     const fsFestivalTitle=((document.getElementById('festivalTitle')||{}).value||'').trim();
     const fsFestivalSubtitle=((document.getElementById('festivalSubtitle')||{}).value||'').trim();
     const fsFestivalTicker=((document.getElementById('festivalTickerText')||{}).value||'').trim();
-    const fsFestivalActive=publicVisibility.festival&&fsFestivalEnabled&&(!!fsPosterSrc||!!fsVideoSrc||!!fsVideoData||!!fsFestivalTitle||!!fsFestivalSubtitle);
-    const fsVideoMarkup=fsVideoData?`<video class="fs-festival-media" src="${escAttr(fsVideoData)}" autoplay muted loop playsinline></video>`:fsEmbeddedVideo?`<iframe class="fs-festival-media fs-festival-video-frame" src="${escAttr(fsEmbeddedVideo)}" title="Festival / offer video" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:fsVideoSrc?`<video class="fs-festival-media" src="${escAttr(fsVideoSrc)}" autoplay muted loop playsinline></video>`:'';
-    const fsFestivalHtml=fsFestivalActive?`<section class="fs-festival-banner${fsEmbeddedVideo?' has-youtube-video':''}">${fsVideoMarkup|| (fsPosterSrc?`<img class="fs-festival-poster" src="${escAttr(fsPosterSrc)}" alt="Festival / offer poster">`:'')}<div class="fs-festival-copy"><div class="fs-festival-title">${esc(fsFestivalTitle)}</div><div class="fs-festival-subtitle">${esc(fsFestivalSubtitle)}</div></div></section>`:'';
-    const fsFestivalTickerHtml=publicVisibility.festival&&fsFestivalEnabled&&fsFestivalTicker?`<div class="fs-festival-ticker"><div>${esc(fsFestivalTicker)}　✦　${esc(fsFestivalTicker)}　✦　</div></div>`:'';
+    const fsShowVideo=fsFestivalEnabled&&publicVisibility.festivalVideo&&!!(fsVideoData||fsVideoSrc),fsShowPoster=fsFestivalEnabled&&publicVisibility.festival&&!!fsPosterSrc,fsShowCopy=fsFestivalEnabled&&(publicVisibility.festival||publicVisibility.festivalVideo)&&(!!fsFestivalTitle||!!fsFestivalSubtitle);
+    const fsFestivalActive=fsShowVideo||fsShowPoster||fsShowCopy;
+    const fsVideoMarkup=fsShowVideo?(fsVideoData?`<video class="fs-festival-media fs-festival-video-frame" src="${escAttr(fsVideoData)}" controls autoplay muted loop playsinline></video>`:fsEmbeddedVideo?`<iframe class="fs-festival-media fs-festival-video-frame" src="${escAttr(fsEmbeddedVideo)}" title="Festival / offer video" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<video class="fs-festival-media fs-festival-video-frame" src="${escAttr(fsVideoSrc)}" controls autoplay muted loop playsinline></video>`):'';
+    const fsFestivalHtml=fsFestivalActive?`<section class="fs-festival-banner${fsShowVideo?' has-youtube-video':''}">${fsVideoMarkup|| (fsShowPoster?`<img class="fs-festival-poster" src="${escAttr(fsPosterSrc)}" alt="Festival / offer poster">`:'')}${fsShowCopy?`<div class="fs-festival-copy"><div class="fs-festival-title">${esc(fsFestivalTitle)}</div><div class="fs-festival-subtitle">${esc(fsFestivalSubtitle)}</div></div>`:''}</section>`:'';
+    const fsFestivalTickerHtml=(publicVisibility.festival||publicVisibility.festivalVideo)&&fsFestivalEnabled&&fsFestivalTicker?`<div class="fs-festival-ticker"><div>${esc(fsFestivalTicker)}　✦　${esc(fsFestivalTicker)}　✦　</div></div>`:'';
     const fsPublicRows=(Array.isArray(window.publicStudioRows)?window.publicStudioRows:(typeof studios!=='undefined'?studios:[]));
     const _sbModeInput=(document.getElementById('sbDisplayStyle')||{}).value||'scroll';
     const popupStatusMode=['scroll','slide','static'].includes(_sbModeInput)?_sbModeInput:'scroll';
@@ -4404,6 +4477,7 @@ function renderSvcDisplay(){
   try{var _wc=localStorage.getItem('workCategories'); if(_wc)workCategories=JSON.parse(_wc);}catch(e){}
   renderWorkCatTabs(); populateUploadCat();
   loadStudios(); window.publicStudioRows=studios.map(st=>({name:String(st.name||''),work:String(st.work||''),sheet:String(st.sheet||''),sheets:String(st.sheets||''),status:String(st.status||'progress'),pmt:String(st.pmt||''),delivery:String(st.delivery||''),blink:!!st.blink})); renderPublicStudioBoard(); try{ renderStudios(); }catch(e){ console.error('INIT renderStudios:',e); }
+  loadFlipbooks();renderFlipbookAdminList();renderFlipbookShowcase();
   try{var _hc=localStorage.getItem('headColor');if(_hc&&document.getElementById('headColor')){document.getElementById('headColor').value=_hc;applyHeadColor();}var _tc=localStorage.getItem('tagColor');if(_tc&&document.getElementById('tagColor')){document.getElementById('tagColor').value=_tc;applyTagColor();}}catch(e){}
   loadServices(); renderServices();
   loadCustomFonts();
@@ -4453,6 +4527,6 @@ function renderSvcDisplay(){
   <div class="admin-modal-card"><h2 id="adminPinTitle">🔐 Admin access</h2><p>Enter the Admin PIN to show editor and status panels. The latest Firebase display is fetched before unlocking.</p><input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Admin PIN" onkeydown="if(event.key==='Enter')submitAdminPin()"><p id="adminPinSyncStatus" class="hint" aria-live="polite"></p><div class="admin-modal-actions"><button type="button" onclick="submitAdminPin()">Unlock</button><button type="button" class="ghost" onclick="document.getElementById('adminPinModal').classList.remove('show')">Cancel</button></div><p class="hint">PIN hiding is a client-side convenience, not strong security. Protect sensitive data with Firebase rules and hosting access controls.</p></div>
 </div>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5de5c7c5ce93ae3',t:'MTc5NTI1MDEyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5de5c7c5ce93ae3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ac8f850b98a914',t:'MTc5NzQxMjI4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ac8f850b98a914',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b5a621585f4466',t:'MTc5NzUwNzU4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b5a621585f4466',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b5f4c9efcf2b4a',t:'MTc5NzUxMDgwNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b5f4c9efcf2b4a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
