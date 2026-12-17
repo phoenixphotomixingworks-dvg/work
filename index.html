@@ -252,8 +252,8 @@
   .v-grid .cell .cap{ font-size:.85rem; font-weight:700; padding:10px 8px;}
 
   /* view: slideshow */
-  .v-slide{ position:relative; height:var(--slide-h,380px); background:rgba(0,0,0,.4); border-radius:12px; overflow:hidden; display:flex; align-items:center; justify-content:center;}
-  .v-slide .slide-img{ position:absolute; max-width:92%; max-height:88%; border-radius:12px; box-shadow:0 10px 35px rgba(0,0,0,.6); opacity:0; transition:opacity 1s ease; object-fit:contain;}
+  .v-slide{ position:relative;width:100%;height:min(72vh,650px);min-height:300px;background:rgba(0,0,0,.4);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  .v-slide .slide-img{ position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:96%;max-height:88%;border-radius:12px;box-shadow:0 10px 35px rgba(0,0,0,.6);opacity:0;transition:opacity 1s ease;object-fit:contain;}
   .v-slide .slide-img.show{ opacity:1;}
   .v-slide .slide-cap{ position:absolute; bottom:14px; left:0; right:0; text-align:center; color:#fff; font-weight:700; font-size:1.05rem; text-shadow:0 2px 10px #000; z-index:2;}
   .v-slide .nav{ position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:42px; height:42px; border-radius:50%; border:none; background:rgba(255,255,255,.25); color:#fff; font-size:1.3rem; cursor:pointer; padding:0;}
@@ -556,6 +556,7 @@
   .festival-poster-zoom img{display:block;width:100%;height:auto;max-width:100vw;max-height:85vh;object-fit:contain;cursor:zoom-out;}
   .festival-banner + .public-main-ticker .ticker-wrap{margin:0;}
   @media(max-width:700px){
+    .v-slide{height:min(68vh,520px);min-height:280px;border-radius:8px;}
     .festival-banner.has-youtube-video{height:440px;max-height:75vh;min-height:0;}
     .festival-banner.has-youtube-video .festival-video-frame{height:100%;max-height:100%;}
     .img-track .card{flex-basis:calc(100vw - 34px);width:calc(100vw - 34px);}
@@ -2119,9 +2120,7 @@
   function slideNav(d){ slideIdx=(slideIdx+d+images.length)%images.length; renderSlide(); startSlideTimer(); }
   function goSlide(i){ slideIdx=i; renderSlide(); startSlideTimer(); }
   function startSlideTimer(){ stopSlideTimer();
-    if((document.getElementById('noScrollToggle')||{}).checked)return;
-    const t=parseInt(document.getElementById('slideTime').value)*1000;
-    if(images.length>1) slideTimer=setInterval(()=>{slideIdx=(slideIdx+1)%images.length;renderSlide();},t);
+    if(images.length>1) slideTimer=setInterval(()=>{slideIdx=(slideIdx+1)%images.length;renderSlide();},3000);
   }
   function stopSlideTimer(){ if(slideTimer){clearInterval(slideTimer);slideTimer=null;} }
   let gallerySlideshowIndex=0,gallerySlideshowTimer=null,gallerySlideshowPlaying=true,galleryPreviousBodyOverflow='';
@@ -2392,8 +2391,8 @@
   .cell{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1;box-shadow:0 8px 25px rgba(0,0,0,.5);}
   .cell img{width:100%;height:100%;object-fit:cover;object-position:${popupImgCrop};}
   .cell .cap{font-size:1rem;}
-  .stage.slide{display:flex;align-items:center;justify-content:center;}
-  .slide-img{position:absolute;max-width:90%;max-height:90%;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.6);opacity:0;transition:opacity 1s;object-fit:contain;}
+  .stage.slide{display:flex;align-items:center;justify-content:center;width:100%;}
+  .slide-img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:96vw;max-height:min(88vh,100%);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.6);opacity:0;transition:opacity 1s;object-fit:contain;}
   .slide-img.show{opacity:1;}
   .scap{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-weight:700;font-size:1.4rem;text-shadow:0 2px 12px #000;}
   .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:54px;height:54px;border-radius:50%;border:none;background:rgba(255,255,255,.25);color:#fff;font-size:1.8rem;cursor:pointer;}
@@ -2463,7 +2462,7 @@
     }
     window.n=function(d){ idx=(idx+d+imgs.length)%imgs.length; r(); st(); };
     window.go2=function(i){ idx=i; r(); st(); };
-    function st(){ clearInterval(tm); if(imgs.length>1&&!_noScrollSelected) tm=setInterval(function(){idx=(idx+1)%imgs.length;r();},${slideT}000); }
+    function st(){ clearInterval(tm); if(imgs.length>1) tm=setInterval(function(){idx=(idx+1)%imgs.length;r();},3000); }
     r(); st();
     `:''}
     function tickPublicStatusClock(){var e=document.getElementById('publicStatusClock');if(!e)return;var n=new Date();e.textContent=n.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'})+' | '+n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});}tickPublicStatusClock();setInterval(tickPublicStatusClock,1000);
@@ -4357,6 +4356,6 @@ function renderSvcDisplay(){
   <div class="admin-modal-card"><h2 id="adminPinTitle">🔐 Admin access</h2><p>Enter the Admin PIN to show editor and status panels.</p><input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Admin PIN" onkeydown="if(event.key==='Enter')submitAdminPin()"><div class="admin-modal-actions"><button type="button" onclick="submitAdminPin()">Unlock</button><button type="button" class="ghost" onclick="document.getElementById('adminPinModal').classList.remove('show')">Cancel</button></div><p class="hint">PIN hiding is a client-side convenience, not strong security. Protect sensitive data with Firebase rules and hosting access controls.</p></div>
 </div>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5de5c7c5ce93ae3',t:'MTc5NTI1MDEyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5de5c7c5ce93ae3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ac8f850b98a914',t:'MTc5NzQxMjI4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ac8f850b98a914',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b4d2120e6f3a4e',t:'MTc5NzQ5ODg5OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b4d2120e6f3a4e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b4fe400e837237',t:'MTc5NzUwMDcwNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b4fe400e837237',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
