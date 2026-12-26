@@ -824,7 +824,28 @@
   .voice-announcement-item-info small{display:block;margin-top:3px;color:var(--muted);font-size:.74rem;}
   .voice-announcement-item-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
   .voice-announcement-item-actions button{padding:8px 10px;font-size:.78rem;}
-  @media(max-width:650px){.voice-announcement-form-grid{grid-template-columns:1fr}.voice-announcement-item{grid-template-columns:1fr}.voice-announcement-item-actions{justify-content:stretch}.voice-announcement-item-actions button{flex:1 1 40%;}}</style>
+  @media(max-width:650px){.voice-announcement-form-grid{grid-template-columns:1fr}.voice-announcement-item{grid-template-columns:1fr}.voice-announcement-item-actions{justify-content:stretch}.voice-announcement-item-actions button{flex:1 1 40%;}}  /* Admin daily-action toolbar and responsive quick controls */
+  .admin-daily-toolbar{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px;background:#061326;color:#f8fafc;border-bottom:1px solid rgba(212,175,55,.45);}
+  .admin-daily-toolbar button{display:inline-flex!important;align-items:center;justify-content:center;min-height:42px;padding:10px 14px;font-weight:850;}
+  .admin-daily-action{background:linear-gradient(135deg,#102c4c,#07172c)!important;border:1px solid #d4af37!important;color:#fff!important;}
+  .admin-publish-action,.mobile-quick-publish{background:linear-gradient(90deg,#b8860b,#facc15,#d4af37)!important;color:#071326!important;border:1px solid #ffe58a!important;font-weight:950!important;}
+  .mobile-quick-admin{display:none;}
+  .studio-mobile-stage-toggle{display:none;}
+  .admin-settings-details{margin:14px 0;border:1px solid rgba(212,175,55,.55);border-radius:13px;background:#061326;color:#f8fafc;overflow:hidden;}
+  .admin-settings-details>summary{cursor:pointer;padding:14px 16px;color:#facc15;font-size:1rem;font-weight:900;list-style-position:inside;}
+  .admin-settings-content{padding:0 10px 10px;}
+  @media(max-width:768px){
+    .admin-daily-toolbar{display:none!important;}
+    .mobile-quick-admin{display:flex;position:sticky;top:0;z-index:1500;flex-direction:column;gap:8px;padding:9px;background:rgba(6,19,38,.97);border-bottom:1px solid rgba(212,175,55,.55);box-shadow:0 5px 18px rgba(0,0,0,.35);}
+    .public-dashboard #cardsScrollViewport{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;contain:initial!important;}
+    .public-dashboard #cardsScrollViewport>.board-motion-loop-track{position:static!important;}
+    .mobile-quick-admin>button{width:100%;min-height:48px;border-radius:12px;font-size:1rem;font-weight:950;}
+    .mobile-card-stage-actions{display:flex;flex-direction:column;gap:6px;}
+    .mobile-card-stage-actions:empty{display:none;}
+    .studio-mobile-stage-toggle{display:flex;width:100%;min-height:42px;justify-content:center;align-items:center;margin-top:7px;border:1px solid #facc15;border-radius:10px;background:#102c4c;color:#fff;font-weight:900;}
+    .studio-admin-row label select{min-height:42px;}
+  }
+</style>
 <style id="publicStudioEffectsCss">
   *,*::before,*::after{box-shadow:none!important;}
   .stage-progress{--stage-a:#ff4d4d;--stage-b:#f97316}.stage-hold{--stage-a:#f59e0b;--stage-b:#eab308}.stage-pending{--stage-a:#3b82f6;--stage-b:#0ea5e9}.stage-print{--stage-a:#a855f7;--stage-b:#8b5cf6}.stage-done{--stage-a:#10b981;--stage-b:#22c55e}.stage-delivered{--stage-a:#06b6d4;--stage-b:#14b8a6}.stage-notdelivered{--stage-a:#f97316;--stage-b:#9a3412}.stage-uncollected{--stage-a:#f43f5e;--stage-b:#e11d48}
@@ -856,7 +877,7 @@
   *,*::before,*::after{box-shadow:none!important;}
   .public-status-board{width:100%;max-width:min(1800px,100%);margin:0 auto 22px;padding:clamp(10px,1.6vw,22px);background:#061326!important;color:#e8f3ff!important;border:1px solid rgba(34,211,238,.42);border-radius:16px;box-shadow:none!important;overflow:hidden!important;position:relative!important;contain:paint;}
   .public-dashboard{overflow:hidden!important;position:relative!important;contain:paint;}
-  #cardsScrollViewport{position:relative!important;width:100%!important;height:480px!important;overflow:hidden!important;box-sizing:border-box!important;contain:paint;isolation:isolate}
+  #cardsScrollViewport{position:relative!important;width:100%!important;height:480px!important;max-height:540px!important;overflow:hidden!important;box-sizing:border-box!important;contain:paint;isolation:isolate}
   #cardsScrollViewport>.board-motion-loop-track{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:100%!important;}
   #cardsScrollViewport .board-motion-loop-track{position:absolute;left:0;top:0;width:100%;max-width:100%;display:flex;gap:0;will-change:transform;}
   .status-board-motion-viewport{width:100%;min-width:0;overflow:hidden!important;position:relative!important;contain:paint;isolation:isolate}.board-motion-loop-track.is-horizontal{flex-direction:row;width:100%!important}.board-motion-loop-track.is-vertical{flex-direction:column;width:100%!important}.board-motion-loop-copy{box-sizing:border-box;flex:0 0 auto;flex-shrink:0;break-inside:avoid}.board-motion-loop-copy.is-horizontal{display:flex;width:max-content;height:100%;align-items:center}.board-motion-loop-copy.is-horizontal>[data-board-motion-list]{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:12px!important;width:max-content!important;max-width:none!important;grid-template-columns:none!important}.board-motion-loop-copy.is-vertical{display:flex;align-items:center;justify-content:center;width:100%;min-height:60vh}.board-motion-loop-copy.is-vertical>[data-board-motion-list]{width:100%}#cardsScrollViewport .public-view-card{flex-shrink:0;break-inside:avoid;min-height:290px;overflow:hidden}@keyframes statusBoardMarqueeX{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--loop-distance,-50%),0,0)}}@keyframes statusBoardMarqueeY{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,var(--loop-distance,-50%),0)}}
@@ -1194,14 +1215,17 @@
 </head>
 <body class="voice-announcements-disabled">
 
-<div class="toolbar">
-  <button id="adminPinButton" onclick="toggleAdminGate()">🔐 Admin PIN</button>
-  <button id="fontToggle" onclick="toggleFont()">🔤 Kannada: OFF</button>
-  <button onclick="saveData()">💾 Save</button>
-  <button onclick="loadData()">📂 Load</button>
-  <button onclick="downloadHTML()">⬇️ Download</button>
-  <button class="fs" onclick="openFullscreen()">📺 Fullscreen</button>
-  
+<div class="toolbar admin-daily-toolbar" id="adminDailyToolbar">
+  <button type="button" class="admin-daily-action" onclick="focusStudioOrderEntry()">+ Add Studio Order</button>
+  <button type="button" class="admin-daily-action admin-publish-action" onclick="publishFirebaseDisplay()">⬆ Publish Now</button>
+  <button type="button" class="admin-daily-action" onclick="connectFirebaseDisplay()">🔌 Connect &amp; Fetch</button>
+  <button type="button" class="fs" id="mainFullscreenAction" onclick="openFullscreen()">🖥️ Main Fullscreen</button>
+  <button type="button" id="adminPinButton" onclick="toggleAdminGate()">🔒 Lock Admin</button>
+</div>
+<div class="mobile-quick-admin" id="mobileQuickAdmin" aria-label="Quick Admin">
+  <button type="button" class="mobile-quick-add" onclick="focusStudioOrderEntry()">＋ Quick Add Order</button>
+  <div class="mobile-card-stage-actions" id="mobileCardStageActions" aria-label="One tap stage buttons on each Studio card"></div>
+  <button type="button" class="mobile-quick-publish" onclick="quickPublishFirebaseDisplay()">⬆ PUBLISH LIVE TO TV &amp; MOBILES</button>
 </div>
 <div class="admin-lock-note" id="adminLockNote">🔒 Editor &amp; status panels locked · click Admin PIN to unlock</div>
 
@@ -1288,10 +1312,17 @@
   <div id="publicStudioBoardContent" aria-live="polite"></div>
 </section>
 
+<details class="admin-settings-details"><summary>⚙️ Display, Themes &amp; Audio Settings (Click to Expand)</summary><div class="admin-settings-content">
 <!-- ===== ADMIN: FIREBASE PUBLIC DISPLAY SYNC ===== -->
 <div class="panel admin-only-panel" id="firebaseAdminPanel">
   <h2>☁️ Firebase Realtime Display Sync</h2>
   <p class="hint">Connect this admin page and the public display page to the same Realtime Database path. The app uses Firebase RTDB REST; your database rules must permit the intended reads/writes.</p>
+  <div class="row admin-utility-actions" aria-label="Additional local admin tools">
+    <button type="button" id="fontToggle" onclick="toggleFont()">🔤 Kannada: OFF</button>
+    <button type="button" onclick="saveData()">💾 Save</button>
+    <button type="button" onclick="loadData()">📂 Load</button>
+    <button type="button" onclick="downloadHTML()">⬇️ Download</button>
+  </div>
   <div class="row">
     <div style="flex:3"><label>Firebase Realtime Database URL</label><input id="firebaseDbUrl" type="url" placeholder="https://phoenix-display-default-rtdb.firebaseio.com" autocomplete="url"></div>
     <button type="button" onclick="connectFirebaseDisplay()">🔌 Connect &amp; Fetch</button>
@@ -1321,14 +1352,7 @@
     <div id="voiceAnnouncementList" class="voice-announcement-list" aria-live="polite"></div>
     <div id="studioAnnouncementManagerStatus" class="hint" role="status" aria-live="polite"></div>
   </section>
-  <section class="saved-studio-names-admin saved-studio-names-admin-top" aria-label="Saved Studio Names manager">
-    <h3>📇 SAVED STUDIO NAMES LIST (ONLY NAMES — NO PHONE NUMBERS)</h3>
-    <p class="hint">Add one Studio Name or paste multiple names, one per line. Phone numbers are excluded.</p>
-    <div class="saved-studio-names-entry saved-studio-names-entry-top"><input type="text" id="savedStudioNameSingle" placeholder="Studio Name (e.g., Anjaneya Studio)"><textarea id="savedStudioNamesInput" rows="3" placeholder="Or paste multiple names, one per line&#10;Anjaneya Studio&#10;Vigneshwara Studio"></textarea><button type="button" class="saved-studio-save-button" onclick="addSavedStudioNames()">➕ Save Studio Name(s)</button></div>
-    <div id="savedStudioNamesTags" class="saved-studio-name-tags" aria-live="polite"></div>
-    <label class="saved-studio-names-visibility"><input type="checkbox" id="showSavedStudioNames" checked onchange="setShowSavedStudioNames(this.checked)"><span>[✓] Show Associated Studios in Full Screen</span></label>
-    <div id="savedStudioNamesStatus" class="hint" role="status" aria-live="polite"></div>
-  </section>
+
   <div id="firebaseSyncStatus" class="firebase-status" role="status">Not connected — enter your project database URL.</div>
   <p class="hint">Default database: <code>https://phoenix-display-default-rtdb.firebaseio.com</code>. Public/mobile visitors fetch the published display automatically without Admin login. Playlist audio files sync separately under <code>/publicDisplayVoiceAudio/</code>, so large playlists do not inflate the display payload; Firebase rules must allow the intended reads and writes for both display data and audio assets. Uploaded gallery and poster images are resized to at most 1080×1080 and JPEG-compressed at 0.78 before publishing.</p>
 </div>
@@ -1723,11 +1747,21 @@
   </div>
 </div>
 
+</div></details>
+
 <!-- ===== STUDIO WORK STATUS ===== -->
 <div class="panel" id="studioStatusAdminPanel">
   <h2 class="section-heading"><span>📋 Studio Work Status Board</span><label class="section-switch" onclick="event.stopPropagation()"><input type="checkbox" id="sectionToggleStatus" onchange="setPublicVisibility('status',this.checked)"><span class="switch-pill"><span class="switch-label"></span></span><span class="sr-only">Show Studio Work Status Board on live site</span></label></h2>
   <p class="hint">Work progress: 🟢 In Progress · 🔵 Next Work · ✅ Completed</p>
   <p class="hint" style="color:#facc15">🔒 Private payment details and customer WhatsApp numbers are saved only in this browser and are excluded from public Firebase data.</p>
+    <section class="saved-studio-names-admin saved-studio-names-admin-top" aria-label="Saved Studio Names manager">
+    <h3>📇 SAVED STUDIO NAMES LIST (ONLY NAMES — NO PHONE NUMBERS)</h3>
+    <p class="hint">Add one Studio Name or paste multiple names, one per line. Phone numbers are excluded.</p>
+    <div class="saved-studio-names-entry saved-studio-names-entry-top"><input type="text" id="savedStudioNameSingle" placeholder="Studio Name (e.g., Anjaneya Studio)"><textarea id="savedStudioNamesInput" rows="3" placeholder="Or paste multiple names, one per line&#10;Anjaneya Studio&#10;Vigneshwara Studio"></textarea><button type="button" class="saved-studio-save-button" onclick="addSavedStudioNames()">➕ Save Studio Name(s)</button></div>
+    <div id="savedStudioNamesTags" class="saved-studio-name-tags" aria-live="polite"></div>
+    <label class="saved-studio-names-visibility"><input type="checkbox" id="showSavedStudioNames" checked onchange="setShowSavedStudioNames(this.checked)"><span>[✓] Show Associated Studios in Full Screen</span></label>
+    <div id="savedStudioNamesStatus" class="hint" role="status" aria-live="polite"></div>
+  </section>
   <div class="row" style="margin:8px 0;padding:8px 12px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);border-radius:10px;gap:8px;align-items:center">
     <label style="margin:0;font-size:.8rem;font-weight:700;color:#c4b5fd">📅 Uncollected Year Range:</label>
     <span style="font-size:.78rem">From</span>
@@ -1878,6 +1912,7 @@
     <div id="trackerApplyMsg" class="hint" style="margin:6px 0 0;color:#34d399;font-weight:700;opacity:0;transition:opacity .3s"></div>
   </div>
   <div id="studioList"></div>
+  <details class="admin-settings-details"><summary>⚙️ Display, Themes &amp; Audio Settings (Click to Expand)</summary><div class="admin-settings-content">
   <div class="row" style="margin-top:8px">
     <div style="flex:0 0 auto"><label style="margin:0;font-size:.72rem">🔤 Font: <span id="boardFontV">1.6</span></label><input type="range" id="boardFontSize" min="1" max="3" step="0.1" value="1.6" oninput="document.getElementById('boardFontV').textContent=this.value" style="width:80px"></div>
     <div style="flex:0 0 auto;min-width:130px"><label for="cardFontSize" style="margin:0;font-size:.72rem">Card Font Size</label><select id="cardFontSize" onchange="setStudioCardFontSize(this.value)"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option><option value="extra-large">Extra Large</option></select></div>
@@ -2014,8 +2049,10 @@
         </article>
       </div>
     </section>
+  </div></details>
 </div>
 
+<details class="admin-settings-details"><summary>⚙️ Display, Themes &amp; Audio Settings (Click to Expand)</summary><div class="admin-settings-content">
 <!-- ===== LAYOUT & ALIGNMENT ===== -->
 <div class="panel">
   <h2>📐 Layout &amp; Alignment</h2>
@@ -2179,6 +2216,8 @@
   <div class="img-list" id="customFontList"></div>
 </div>
 
+</div></details>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size photo viewer" aria-hidden="true" onclick="if(event.target===this)closeWorkImageFullscreen()">
   <div class="lightbox-stage" id="lightboxStage" onclick="if(event.target===this)closeWorkImageFullscreen()">
     <figure class="lightbox-figure"><img id="lbImg" alt="Full work image" onclick="event.stopPropagation();toggleLightboxZoom()"><figcaption class="lightbox-caption" id="lbCaption"></figcaption></figure>
@@ -2260,7 +2299,7 @@
   const FIREBASE_DISPLAY_PATH='/publicDisplay.json';
   const FIREBASE_VOICE_AUDIO_PATH='/publicDisplayVoiceAudio/';
   let firebaseEventSource=null, firebasePollTimer=null, firebasePollInFlight=false, firebaseApplyInProgress=false, firebasePublishTimer=null, firebaseLastApplyAt=0, firebaseLastRemotePayloadSignature='', firebaseAdminFetchApplying=false, firebaseLocalDirty=false, firebasePublishInFlight=false;
-  function lockAdminAndBack(){if(document.body.classList.contains('admin-unlocked')){document.body.classList.remove('admin-unlocked');try{sessionStorage.removeItem('phoenixAdminUnlocked');}catch(e){}const n=document.getElementById('adminLockNote');if(n)n.textContent='🔒 Editor & status panels locked · click Admin PIN to unlock';const b=document.getElementById('adminPinButton');if(b)b.textContent='🔐 Admin PIN';try{renderStudios();}catch(e){}}window.scrollTo({top:0,behavior:'smooth'});}
+  function lockAdminAndBack(){if(document.body.classList.contains('admin-unlocked')){document.body.classList.remove('admin-unlocked');try{sessionStorage.removeItem('phoenixAdminUnlocked');}catch(e){}const n=document.getElementById('adminLockNote');if(n)n.textContent='🔒 Editor & status panels locked · click Admin PIN to unlock';const b=document.getElementById('adminPinButton');if(b)b.textContent='🔒 Lock Admin';try{renderStudios();}catch(e){}}window.scrollTo({top:0,behavior:'smooth'});}
   function pushFullscreenHistory(mode){try{if(window._phoenixHistoryOverlay===mode)return;history.pushState({phoenixFullscreen:mode},'',location.href);window._phoenixHistoryOverlay=mode;}catch(e){}}
   function consumeFullscreenHistory(mode,fromPop){if(fromPop){if(window._phoenixHistoryOverlay===mode)window._phoenixHistoryOverlay=null;return;}if(window._phoenixHistoryOverlay===mode){window._phoenixHistoryOverlay=null;try{history.back();}catch(e){}}}
   window.addEventListener('popstate',function(){const mode=window._phoenixHistoryOverlay;if(mode==='display')closeFullscreenDisplay(true);else if(mode==='status')closeStatusBoard(true);else if(mode==='gallery')closeGallerySlideshow(true);});
@@ -2273,7 +2312,7 @@
       try{sessionStorage.removeItem('phoenixAdminUnlocked');}catch(e){}
       try{renderStudios();}catch(e){}
       const n=document.getElementById('adminLockNote');if(n)n.textContent='🔒 Editor & status panels locked · click Admin PIN to unlock';
-      const b=document.getElementById('adminPinButton');if(b)b.textContent='🔐 Admin PIN';
+      const b=document.getElementById('adminPinButton');if(b)b.textContent='🔒 Lock Admin';
       return;
     }
     const modal=document.getElementById('adminPinModal');if(modal){modal.classList.add('show');setTimeout(()=>document.getElementById('adminPinInput').focus(),30);}
@@ -2294,7 +2333,7 @@
       try{sessionStorage.setItem('phoenixAdminUnlocked','1');}catch(e){}
       const modal=document.getElementById('adminPinModal');if(modal)modal.classList.remove('show');
       input.value='';const n=document.getElementById('adminLockNote');if(n)n.textContent='🔓 Admin unlocked · Firebase data fetched first';
-      const b=document.getElementById('adminPinButton');if(b)b.textContent='🔓 Lock Admin';
+      const b=document.getElementById('adminPinButton');if(b)b.textContent='🔒 Lock Admin';
       if(status)status.textContent='';
     }else{if(input){input.value='';input.focus();}if(status)status.textContent='Incorrect Admin PIN.';}
   }
@@ -2619,7 +2658,7 @@
     if(viewport._motionCleanup){viewport._motionCleanup();viewport._motionCleanup=null;}
     let list=unwrapPublicMotionTrack(viewport)||viewport.querySelector('[data-board-motion-list]');if(!list)return;
     const oldControls=viewport.querySelector(':scope > .board-spotlight-controls');if(oldControls)oldControls.remove();
-    const selectedMode=getBoardMotionMode(),isMobile=window.matchMedia?window.matchMedia('(max-width: 768px)').matches:window.innerWidth<=768,mode=selectedMode==='static'?'static':(isMobile?'vertical':'horizontal'),speed=getBoardMotionSpeed(),factor=.42+speed*.82;
+    const selectedMode=getBoardMotionMode(),isMobile=window.matchMedia?window.matchMedia('(max-width: 768px)').matches:window.innerWidth<=768,mode=isMobile?'static':selectedMode,speed=getBoardMotionSpeed(),factor=.42+speed*.82;
     viewport.dataset.motionMode=mode;viewport.style.maxHeight='';viewport.style.height='';viewport.style.overflow='';viewport.style.overflowX='';viewport.style.overflowY='';viewport.style.scrollBehavior='auto';list.style.removeProperty('display');list.style.width='';list.style.maxWidth='';list.style.gridTemplateColumns='';list.style.flexWrap='';list.style.gap='';list.style.animation='none';list.style.transform='';
     const slides=Array.from(list.querySelectorAll('.public-kanban-card,.public-compact-row,.public-view-card'));
     slides.forEach(el=>{el.style.display='';el.style.transition='';el.style.flex='';el.style.width='';el.style.transform='';el.style.filter='';});
@@ -2629,7 +2668,7 @@
       const primary=cloneBoardMotionCopy(list,mode,'primary'),duplicate=cloneBoardMotionCopy(list,mode,'duplicate');viewport.insertBefore(track,list);track.append(primary,duplicate);
       const styleCopy=copy=>{const copyList=copy.querySelector('[data-board-motion-list]')||copy.firstElementChild;if(mode==='horizontal'){copy.style.width='max-content';copyList.style.setProperty('display','flex','important');copyList.style.width='max-content';copyList.style.maxWidth='none';copyList.style.flexWrap='nowrap';copyList.style.gridTemplateColumns='none';copyList.style.gap='12px';Array.from(copyList.children).forEach(el=>{el.style.flex='0 0 min(84vw,440px)';el.style.width='min(84vw,440px)';});}else{copy.style.minHeight='60vh';copy.style.width='100%';copyList.style.width='100%';copyList.style.transform='';}};styleCopy(primary);styleCopy(duplicate);const loopDistance=mode==='horizontal'?(primary.scrollWidth||primary.getBoundingClientRect().width):(primary.scrollHeight||primary.getBoundingClientRect().height);track.style.setProperty('--loop-distance',(-Math.max(1,loopDistance))+'px');
       if(mode==='horizontal'){viewport.style.maxHeight='';viewport.style.overflowX='hidden';viewport.style.overflowY='hidden';viewport.style.whiteSpace='nowrap';const duration=Math.max(9,Math.min(36,(track.scrollWidth||viewport.clientWidth*2)/(46*factor)));track.style.animation='statusBoardMarqueeX '+duration.toFixed(2)+'s linear infinite';}
-      else{viewport.style.height='';viewport.style.maxHeight='';viewport.style.overflow='hidden';const duration=Math.max(10,Math.min(40,(track.scrollHeight||viewport.clientHeight*2)/(34*factor)));track.style.animation='statusBoardMarqueeY '+duration.toFixed(2)+'s linear infinite';}
+      else{viewport.style.height='';viewport.style.maxHeight='540px';viewport.style.overflow='hidden';const duration=Math.max(10,Math.min(40,(track.scrollHeight||viewport.clientHeight*2)/(34*factor)));track.style.animation='statusBoardMarqueeY '+duration.toFixed(2)+'s linear infinite';viewport.onmouseenter=()=>{track.style.animationPlayState='paused';};viewport.onmouseleave=()=>{track.style.animationPlayState='running';};}
       return;
     }
     if(mode==='spotlight'&&slides.length){viewport.style.overflow='hidden';viewport.style.minHeight='60vh';list.style.display='block';list.style.position='relative';Array.from(list.querySelectorAll('.public-kanban-column,.public-compact-group')).forEach(parent=>{parent.style.display='contents';parent.querySelectorAll('.public-kanban-heading,.public-compact-group>h2').forEach(heading=>heading.style.display='none');});const slide=addPublicSpotlightControls(viewport,slides.length);let index=0;slides.forEach(el=>{el.style.position='absolute';el.style.inset='46px 0 auto';el.style.width='100%';el.style.transition='transform 550ms cubic-bezier(.22,.75,.25,1),filter 550ms ease';el.style.transform='translate3d(110%,0,0)';});viewport.style.position='relative';const parents=Array.from(new Set(slides.map(el=>el.closest('.public-kanban-column,.public-compact-group')).filter(Boolean)));parents.forEach(parent=>{parent.style.display='contents';});const updateLabel=()=>{slide.label.textContent='Slide '+(index+1)+' / '+slides.length;slide.fill.style.animation='none';void slide.fill.offsetWidth;slide.fill.style.animation='boardSpotlightProgress 4s linear forwards';};const reveal=(next,previous)=>{if(previous!==undefined&&slides[previous])slides[previous].style.transform='translate3d(-110%,0,0)';index=next;const item=slides[index];item.style.display='block';item.style.transform='translate3d(110%,0,0)';requestAnimationFrame(()=>{item.style.transform='translate3d(0,0,0)';});updateLabel();};slides.forEach(el=>el.style.display='none');reveal(0);publicBoardMotionTimer=setInterval(()=>{if(slides.length===1){const item=slides[0];item.style.transform='translate3d(-110%,0,0)';setTimeout(()=>{item.style.transition='none';item.style.transform='translate3d(110%,0,0)';void item.offsetWidth;item.style.transition='transform 550ms cubic-bezier(.22,.75,.25,1),filter 550ms ease';requestAnimationFrame(()=>{item.style.transform='translate3d(0,0,0)';updateLabel();});},560);return;}const old=index,next=(index+1)%slides.length;reveal(next,old);},4000);}
@@ -4312,7 +4351,7 @@
       '<label>Work Started Date<input type="text" class="flatpickr-date" aria-label="Work Started Date for '+esc(st.name)+'" value="'+esc(st.start||'')+'" onchange="setStudioInlineField('+i+',\'start\',this.value)" readonly placeholder="📅 Click to pick date" data-flatpickr onclick="try{this.showPicker()}catch(e){}" onfocus="try{this.showPicker()}catch(e){}"></label>'+
       '<label>Exp. Delivery Date<input type="text" class="flatpickr-date" aria-label="Exp. Delivery Date for '+esc(st.name)+'" value="'+esc(st.due||'')+'" onchange="setStudioInlineField('+i+',\'due\',this.value)" readonly placeholder="📅 Click to pick date" data-flatpickr onclick="try{this.showPicker()}catch(e){}" onfocus="try{this.showPicker()}catch(e){}"></label>'+
       '<label>Actual Delivery Date<input type="text" class="flatpickr-date" aria-label="Actual Delivery Date for '+esc(st.name)+'" value="'+esc(st.actualDeliveryDate||'')+'" onchange="setStudioInlineField('+i+',\'actualDeliveryDate\',this.value)" readonly placeholder="📅 Click to pick date" data-flatpickr onclick="try{this.showPicker()}catch(e){}" onfocus="try{this.showPicker()}catch(e){}"></label>'+
-      '<label>Work Stage<select aria-label="Work stage for '+esc(st.name)+'" onchange="setStatus('+i+',this.value)">'+stages.map(x=>'<option value="'+x[0]+'" '+(stage===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label></div>'+getStudioAlbumEditorMarkup(st,i);
+      '<label>Work Stage<select aria-label="Work stage for '+esc(st.name)+'" onchange="setStatus('+i+',this.value)">'+stages.map(x=>'<option value="'+x[0]+'" '+(stage===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label></div><button type="button" class="studio-mobile-stage-toggle" aria-label="One tap stage toggle for '+esc(st.name)+'" onclick="quickToggleStudioStage('+i+')">1-Tap Stage Toggle · '+esc(stages.find(x=>x[0]===stage)?.[1]||'Stage')+'</button>'+getStudioAlbumEditorMarkup(st,i);
   }
   function setStudioInlineField(i,field,value){if(!document.body.classList.contains('admin-unlocked')||!studios[i]||!['prio','start','due','actualDeliveryDate'].includes(field))return;const st=studios[i];st[field]=['start','due','actualDeliveryDate'].includes(field)?normalizePickerDate(value):String(value||'');if(field==='blinkEffect')st.blinkEffectExplicit=true;if(field==='actualDeliveryDate'&&st.actualDeliveryDate){st.delivery='delivered';st.status='delivered';}saveStudios();renderStudios();refreshStatusBoardIfOpen();}
   function readStudioForm(){
@@ -4450,6 +4489,9 @@
     e.target.value='';
   }
   document.getElementById('studioNameInput').addEventListener('keydown',e=>{ if(e.key==='Enter') submitStudio(); });
+  function focusStudioOrderEntry(){if(!document.body.classList.contains('admin-unlocked')){toggleAdminGate();return;}const panel=document.getElementById('studioStatusAdminPanel'),input=document.getElementById('studioNameInput');if(panel){panel.scrollIntoView({behavior:'smooth',block:'start'});}window.setTimeout(()=>{if(input)input.focus({preventScroll:true});},250);}
+  function quickPublishFirebaseDisplay(){if(!document.body.classList.contains('admin-unlocked')){toggleAdminGate();return;}publishFirebaseDisplay();}
+  function quickToggleStudioStage(i){if(!document.body.classList.contains('admin-unlocked')||!studios[i])return;const stages=['progress','hold','pending','print','done','delivered','notdelivered','uncollected'],current=getStudioBoardStage(studios[i]),at=stages.indexOf(current),next=stages[(at+1+stages.length)%stages.length];if(next!=='delivered'&&next!=='notdelivered')studios[i].delivery='';setStatus(i,next);}
   function setStatus(i,s){ studios[i].status=s;const albums=getStudioAlbums(studios[i]);if(albums.length){const primary=albums.findIndex(isStudioAlbumFilled);albums[primary>=0?primary:0].stage=normalizeAlbumStage(s);studios[i].albums=albums;syncStudioLegacyAlbumFields(studios[i]);} if(s==='delivered')studios[i].delivery='delivered';if(s==='notdelivered'&&studios[i].delivery==='delivered')studios[i].delivery='notdelivered'; saveStudios(); renderStudios(); refreshStatusBoardIfOpen(); }
   function setStudioYear(i,y){ if(studios[i]){ studios[i].year=(y||''); saveStudios(); renderStudios(); refreshStatusBoardIfOpen(); } }
   function deleteStudio(i){const index=Number(i);if(!Number.isInteger(index)||index<0||index>=studios.length)return;studios.splice(index,1);saveStudios();renderStudios();refreshStatusBoardIfOpen();}
@@ -4834,7 +4876,7 @@
     const announcementTickerMarkup=voiceAnnouncementEnabled?buildStudioAnnouncementTickerMarkup():'';
     const skin=((document.getElementById('publicDashboardSkin')||{}).textContent||'')+((document.getElementById('publicStudioEffectsCss')||{}).textContent||'');const sbMobileCss='html,body{max-width:100%;overflow-x:hidden}.sb-topbar{position:sticky;top:0;z-index:999999;display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top)) 10px 10px;background:rgba(4,12,24,.97);border-bottom:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px)}.sb-topbar button{min-height:50px;padding:11px 16px;border:1px solid rgba(255,255,255,.3);border-radius:14px;color:#fff;font-size:clamp(.9rem,3vw,1rem);font-weight:900;touch-action:manipulation}.sb-topbar .close{position:static!important;top:auto!important;right:auto!important;margin-left:auto;background:#dc2626!important;border:2px solid #fecaca}.public-dashboard,.public-status-board{width:100%;max-width:100%;min-width:0}.public-kanban-column{width:100%;min-width:0;overflow-wrap:anywhere}@media(max-width:600px){.public-dashboard-counters{grid-template-columns:1fr}.public-dashboard-highlights{grid-template-columns:1fr!important}.public-dashboard-kanban{grid-template-columns:1fr!important}}@media(max-width:480px){body{padding:4px}.sb-topbar{justify-content:flex-end;gap:6px;padding-left:6px;padding-right:6px}.sb-topbar button{flex:0 0 auto;min-width:0;padding:10px 7px;font-size:.88rem}.sb-topbar .close{margin-left:0}.public-dashboard-banner{letter-spacing:.02em;overflow-wrap:anywhere}.public-dashboard-counter{padding:9px 5px}.public-kanban-card-content{padding:9px}}.studio-announcement-ticker{box-sizing:border-box;width:100%;max-width:100%;margin:8px auto 12px;overflow:hidden;border:1px solid rgba(250,204,21,.64);border-radius:10px;background:linear-gradient(95deg,#101d31,#172c46,#101d31);color:#fff4c2}.studio-announcement-ticker-track{display:flex;width:max-content;min-width:100%;animation:studioAnnouncementMarquee 22s linear infinite;will-change:transform}.studio-announcement-ticker-track>span{display:block;flex:0 0 auto;padding:10px 42px 10px 20px;white-space:nowrap;font-size:clamp(.9rem,2.2vw,1.1rem);font-weight:900;letter-spacing:.025em}@keyframes studioAnnouncementMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}';
     const fullscreenBoardCss='#fullscreenBoardGrid{visibility:visible!important;opacity:1!important;overflow:visible!important;height:auto!important;max-height:none!important}#fullscreenBoardGrid.public-layout-compact{width:100%!important}#fullscreenBoardGrid .public-kanban-column,#fullscreenBoardGrid .public-compact-group,#fullscreenBoardGrid .public-kanban-card,#fullscreenBoardGrid .public-compact-row,#fullscreenBoardGrid .public-view-card{visibility:visible!important;opacity:1!important}';
-    return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALBUM DESIGNING WORKS STATUS LIST</title><style>*,*:before,*:after{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#061326;color:#e8f3ff;font-family:Poppins,"Noto Sans Kannada",sans-serif}body{padding:clamp(8px,1.5vw,20px)}'+skin+' .public-status-board{max-width:1800px;margin:0 auto;padding:0;border:0;box-shadow:none!important;background:transparent!important}'+sbMobileCss+fullscreenBoardCss+'</style></head><body><div class="sb-topbar"><button class="close" type="button" aria-label="Exit status board and go back" onclick="parent.closeStatusBoard()">✕ EXIT / BACK</button></div>'+announcementMarkup+announcementTickerMarkup+'<main id="statusFullscreenBody" class="public-status-board">'+markup+'</main><script>'+buildPublicClappingScript()+buildPublicPaymentShowcaseScript()+'(function(){function tick(){var e=document.getElementById("publicStatusClock");if(!e)return;var n=new Date();e.textContent=n.toLocaleDateString("en-GB",{weekday:"short",day:"2-digit",month:"short",year:"numeric"})+" | "+n.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});}tick();setInterval(tick,1000);})();'+buildFullscreenBoardMotionScript(getBoardMotionMode(),getBoardMotionSpeed(),'statusFullscreenBody')+';</\script></body></html>';
+    return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALBUM DESIGNING WORKS STATUS LIST</title><style>*,*:before,*:after{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#061326;color:#e8f3ff;font-family:Poppins,"Noto Sans Kannada",sans-serif}body{padding:clamp(8px,1.5vw,20px)}'+skin+' .public-status-board{max-width:1800px;margin:0 auto;padding:0;border:0;box-shadow:none!important;background:transparent!important}'+sbMobileCss+fullscreenBoardCss+'\n</style></head><body><div class="sb-topbar"><button class="close" type="button" aria-label="Exit status board and go back" onclick="parent.closeStatusBoard()">✕ EXIT / BACK</button></div>'+announcementMarkup+announcementTickerMarkup+'<main id="statusFullscreenBody" class="public-status-board">'+markup+'</main><script>'+buildPublicClappingScript()+buildPublicPaymentShowcaseScript()+'(function(){function tick(){var e=document.getElementById("publicStatusClock");if(!e)return;var n=new Date();e.textContent=n.toLocaleDateString("en-GB",{weekday:"short",day:"2-digit",month:"short",year:"numeric"})+" | "+n.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});}tick();setInterval(tick,1000);})();'+buildFullscreenBoardMotionScript(getBoardMotionMode(),getBoardMotionSpeed(),'statusFullscreenBody')+';</\script></body></html>';
   }
   function showStatusBoard(){
     const html=buildPublicStatusBoardDocument();
@@ -5625,7 +5667,7 @@ function renderSvcDisplay(){
   try{const savedVisibility=JSON.parse(localStorage.getItem('phoenixPublicVisibility')||'null');if(savedVisibility)publicVisibility=Object.assign({},PUBLIC_VISIBILITY_DEFAULTS,savedVisibility);}catch(e){}
   applyPublicVisibility();
   try{const savedDisplaySettings=JSON.parse(localStorage.getItem('phoenixDisplaySettingsSnapshot')||'null');if(savedDisplaySettings){applyPublicDisplaySettings(savedDisplaySettings);if(document.body.classList.contains('admin-unlocked')||window._restoreAdminAfterFirebase){workCategoryManuallySelected=typeof savedDisplaySettings.selectedWorkCategory==='string';displayModeManuallySelected=typeof savedDisplaySettings.view==='string';visibilityManuallySelected=!!(savedDisplaySettings.visibility&&typeof savedDisplaySettings.visibility==='object');slideSpeedManuallySelected=!!(savedDisplaySettings.controls&&Object.prototype.hasOwnProperty.call(savedDisplaySettings.controls,'slideTime'));}persistLocalDisplaySettingsNow();refreshLiveDisplayNow();}}catch(e){console.warn('Saved display settings restore skipped',e);}
-  try{const dbu=DEFAULT_FIREBASE_URL;const dbInput=document.getElementById('firebaseDbUrl');if(dbInput)dbInput.value=dbu;connectFirebaseDisplay(!!window._restoreAdminAfterFirebase).then(fresh=>{if(window._restoreAdminAfterFirebase&&fresh){document.body.classList.add('admin-unlocked');try{renderStudios();}catch(e){}document.getElementById('adminLockNote').textContent='🔓 Admin restored after fetching latest Firebase data';document.getElementById('adminPinButton').textContent='🔓 Lock Admin';}else if(window._restoreAdminAfterFirebase){try{sessionStorage.removeItem('phoenixAdminUnlocked');}catch(e){}document.getElementById('adminLockNote').textContent='🔒 Admin remains locked because Firebase could not be fetched. Enter PIN to retry.';}});}catch(e){connectFirebaseDisplay(false);}
+  try{const dbu=DEFAULT_FIREBASE_URL;const dbInput=document.getElementById('firebaseDbUrl');if(dbInput)dbInput.value=dbu;connectFirebaseDisplay(!!window._restoreAdminAfterFirebase).then(fresh=>{if(window._restoreAdminAfterFirebase&&fresh){document.body.classList.add('admin-unlocked');try{renderStudios();}catch(e){}document.getElementById('adminLockNote').textContent='🔓 Admin restored after fetching latest Firebase data';document.getElementById('adminPinButton').textContent='🔒 Lock Admin';}else if(window._restoreAdminAfterFirebase){try{sessionStorage.removeItem('phoenixAdminUnlocked');}catch(e){}document.getElementById('adminLockNote').textContent='🔒 Admin remains locked because Firebase could not be fetched. Enter PIN to retry.';}});}catch(e){connectFirebaseDisplay(false);}
   try{const fbSaved=JSON.parse(localStorage.getItem('phoenixFestivalBanner')||'null');if(fbSaved){document.getElementById('festivalEnabled').checked=!!fbSaved.enabled;document.getElementById('festivalTitle').value=fbSaved.title||'';document.getElementById('festivalSubtitle').value=fbSaved.subtitle||'';document.getElementById('festivalPosterUrl').value=fbSaved.posterUrl||'';document.getElementById('festivalVideoUrl').value=fbSaved.videoUrl||'';document.getElementById('festivalTickerText').value=fbSaved.tickerText||'✨ FESTIVAL SPECIAL OFFERS • HAPPY NEW YEAR • DESIGN & ALBUM SERVICES ✨';window.festivalPosterData=fbSaved.posterData||'';window.festivalPosterMobileReady=!!fbSaved.posterMobileReady;window.festivalVideoData=fbSaved.videoData||'';const vst=document.getElementById('festivalVideoStatus');if(vst)vst.textContent=window.festivalVideoData?'Saved MP4 ready for Firebase sync.':'No MP4 selected.';}}catch(e){}
   try{const localStudioLogo=localStorage.getItem('phoenixStudioLogo');if(localStudioLogo){logo=localStudioLogo;refreshStudioLogoPreview();}}catch(e){}
   applyFestivalBanner();applyFestivalTicker();
@@ -5650,5 +5692,5 @@ function renderSvcDisplay(){
 </div>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5de5c7c5ce93ae3',t:'MTc5NTI1MDEyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5de5c7c5ce93ae3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ac8f850b98a914',t:'MTc5NzQxMjI4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ac8f850b98a914',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6fe6e41bda9fe0d',t:'MTc5ODI3MDc1Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6fe6e41bda9fe0d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6fe9545dba026da',t:'MTc5ODI3MjM1NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6fe9545dba026da',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
