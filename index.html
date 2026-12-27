@@ -158,7 +158,7 @@
   .disp-head .name-after{ width:100%; text-align:center; padding-top:6px;}
   .disp-head .name-after small{ display:block; font-family:'Poppins','Noto Sans Kannada',sans-serif; font-size:1.05rem; letter-spacing:0; font-weight:700; margin-top:5px;}
   .presence-pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:max-content;max-width:100%;margin:6px auto 0;padding:5px 11px;border:1px solid currentColor;border-radius:999px;font:800 .78rem/1.15 'Poppins','Montserrat',sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:0 0 12px currentColor;background:rgba(15,23,42,.78);}
-  .presence-floating-pill{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:1605;max-width:calc(100vw - 16px);margin:0;padding:6px 12px;font-size:clamp(.68rem,2vw,.8rem);white-space:nowrap;pointer-events:none;}
+  .presence-floating-pill{position:static;top:auto;left:auto;z-index:auto;display:inline-flex;max-width:100%;margin:6px 0;padding:5px 11px;font-size:clamp(.68rem,2vw,.8rem);white-space:nowrap;pointer-events:auto;}
   .presence-ready{color:#86efac!important;border-color:rgba(34,197,94,.95)!important;background:rgba(20,83,45,.36)!important;box-shadow:0 0 12px rgba(34,197,94,.55),inset 0 0 6px rgba(34,197,94,.12)!important;}
   .presence-busy{color:#fca5a5!important;border-color:rgba(248,113,113,.95)!important;background:rgba(127,29,29,.36)!important;box-shadow:0 0 12px rgba(248,113,113,.55),inset 0 0 6px rgba(248,113,113,.12)!important;}
 .presence-led-dot{display:inline-block;width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#22c55e;box-shadow:0 0 7px #22c55e,0 0 13px rgba(34,197,94,.75);}
@@ -794,7 +794,7 @@
   .studio-album-display-row:last-child{border-bottom:0;}
   .studio-album-totals{display:block;line-height:1.45;color:#fde68a;font-size:.72rem;font-weight:900;}
   .studio-album-stage{color:#bfdbfe;font-weight:800;}
-  @media(max-width:600px){.album-editor-row,.studio-album-admin .album-editor-row{grid-template-columns:repeat(2,minmax(0,1fr));}.album-editor-row .album-remove{grid-column:2;justify-self:end}}
+  @media(max-width:640px){.album-editor-row,.studio-album-admin .album-editor-row{grid-template-columns:repeat(2,minmax(0,1fr));}.album-editor-row .album-remove{grid-column:2;justify-self:end}}
   @media(max-width:380px){.album-editor-row,.studio-album-admin .album-editor-row{grid-template-columns:1fr;}.album-editor-row .album-remove{grid-column:1;justify-self:end}}
   *,*::before,*::after{box-shadow:none!important;}
   .studio-order-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;margin-top:9px;}
@@ -1266,11 +1266,48 @@
     .public-dashboard .public-studio-status-tagline{display:block!important;width:100%!important;max-width:100%!important;}
     .public-dashboard .public-studio-status-clock{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;text-align:left!important;font-size:clamp(.78rem,3vw,1rem)!important;white-space:nowrap!important;}
   }
+
+  /* Compact Add Order entry: short vertical rhythm, compact horizontal inputs. */
+  .studio-order-form-compact{display:grid;gap:8px;width:100%;padding:10px 14px;border:1px solid rgba(212,175,55,.24);border-radius:12px;background:rgba(5,14,27,.28);box-sizing:border-box;}
+  .studio-order-form-compact>.row{margin:0!important;gap:8px;align-items:flex-end;}
+  .studio-order-form-compact>.new-albums-panel{margin:0;padding:8px;}
+  .studio-order-form-compact>.studio-order-form-grid{margin:0;gap:8px;}
+  .studio-order-form-compact .studio-order-field{padding:8px 9px;gap:4px;}
+  .studio-order-form-compact .studio-order-secondary{gap:8px;}
+  .studio-order-form-compact .new-albums-footer{margin-top:6px;}
+  .studio-card-album-quick{display:none;}
+  body.admin-unlocked .studio-card-album-quick{display:flex;align-items:center;justify-content:flex-start;width:100%;margin:5px 0;}
+  .studio-add-album-card-btn{display:none!important;align-items:center;justify-content:center;min-height:40px;padding:8px 13px!important;border:1px solid #facc15!important;border-radius:9px!important;background:linear-gradient(135deg,#b8860b,#facc15,#d4af37)!important;color:#111827!important;font-size:.82rem!important;font-weight:950!important;box-shadow:0 0 12px rgba(250,204,21,.3)!important;}
+  body.admin-unlocked .studio-add-album-card-btn{display:inline-flex!important;}
+  .studio-add-album-card-btn:hover{filter:brightness(1.12);transform:translateY(-1px);}
+  /* Fixed four-field card layout on PC/TV; responsive 2x2 on mobile. */
+  .studio-album-grid-row{display:grid;grid-template-columns:minmax(105px,.85fr) minmax(75px,.55fr) minmax(150px,1.45fr) minmax(135px,auto);gap:9px;align-items:center;padding:8px 5px;border-bottom:1px solid rgba(148,163,184,.2);}
+  .studio-album-grid-row:last-child{border-bottom:0;}
+  .studio-album-grid-cell{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.25;overflow-wrap:anywhere;}
+  .studio-album-grid-cell small{font-size:.61rem;font-weight:800;letter-spacing:.02em;opacity:.7;}
+  .studio-album-grid-cell b{font-size:.78rem;font-weight:850;}
+  .studio-album-status{display:flex;justify-content:flex-end;align-items:center;min-width:0;}
+  .studio-album-classic-row{display:grid!important;align-items:center!important;padding:8px 5px!important;}
+  .public-dashboard.classic-phoenix-ribbon .studio-album-classic-row .studio-album-grid-cell{color:#1f2937;font-size:.78rem;font-weight:700;line-height:1.35;}
+  .public-dashboard.classic-phoenix-ribbon .studio-album-classic-row .studio-album-grid-cell small{font-size:.62rem;color:#334155;}
+  .page-scroll-controls{position:fixed;right:16px;bottom:18px;z-index:999;display:flex;flex-direction:column;gap:9px;}
+  .page-scroll-controls button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid rgba(250,204,21,.72);border-radius:50%;background:linear-gradient(145deg,rgba(17,35,58,.97),rgba(7,17,31,.97));color:#facc15;font:900 1.25rem/1 'Poppins','Montserrat',sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.34);cursor:pointer;}
+  .page-scroll-controls button:hover{background:linear-gradient(145deg,#3b2c0b,#182d48);transform:translateY(-1px);}
+  @media(max-width:640px){
+    .studio-album-grid-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:8px 4px;}
+    .studio-album-status{justify-content:flex-end;}
+    .studio-album-grid-cell b{font-size:.75rem;}
+    .studio-add-album-card-btn{flex:1 1 100%;min-height:44px;}
+    .studio-order-form-compact{padding:10px 12px;}
+    .page-scroll-controls{right:16px;bottom:18px;}
+    .page-scroll-controls button{width:44px;height:44px;}
+  }
+
 </style>
 </head>
 <body class="voice-announcements-disabled">
 
-<span id="presenceFloatingPill" class="presence-pill presence-ready presence-floating-pill" data-live-presence-badge="true" role="status" aria-live="polite"><span class="presence-led-dot" aria-hidden="true"></span><span class="presence-pill-label">READY FOR NEW WORKS</span></span>
+
 <div class="toolbar admin-daily-toolbar" id="adminDailyToolbar">
   <button type="button" class="admin-daily-action" onclick="focusStudioOrderEntry()">+ Add Studio Order</button>
   <button type="button" class="admin-daily-action admin-publish-action" onclick="publishFirebaseDisplay()">⬆ Publish Now</button>
@@ -1287,6 +1324,10 @@
   <button type="button" class="mobile-quick-publish" onclick="quickPublishFirebaseDisplay()">⬆ PUBLISH LIVE TO TV &amp; MOBILES</button>
   <button id="mobileLockBack" type="button" onclick="lockAdminAndBack()">🔒 Lock &amp; Back</button>
 </div>
+<div class="page-scroll-controls" aria-label="Page navigation">
+  <button type="button" aria-label="Go to top" title="Go to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆</button>
+  <button type="button" aria-label="Go to bottom" title="Go to bottom" onclick="window.scrollTo({top:Math.max(document.body.scrollHeight,document.documentElement.scrollHeight),behavior:'smooth'})">⬇</button>
+</div>
 <div class="admin-lock-note" id="adminLockNote">🔒 Editor &amp; status panels locked · click Admin PIN to unlock</div>
 
 <!-- ===== DISPLAY ===== -->
@@ -1296,7 +1337,7 @@
   <div class="disp-head" id="publicStudioHeader">
     <img class="logo" id="dispLogo" style="display:none">
     <div class="name">
-      <span id="dispName">PHOENIX PHOTO MIXING WORKS</span><span id="dispCity" class="disp-city">DAVANGERE</span><span id="studioPresenceBadge" class="presence-pill presence-ready" data-live-presence-badge="true" role="status" aria-live="polite"><span class="presence-led-dot" aria-hidden="true"></span><span class="presence-pill-label">READY FOR NEW WORKS</span></span>
+      <span id="dispName">PHOENIX PHOTO MIXING WORKS</span><span id="dispCity" class="disp-city">DAVANGERE</span><span id="presenceFloatingPill" class="presence-pill presence-ready presence-floating-pill" data-live-presence-badge="true" role="status" aria-live="polite"><span class="presence-led-dot" aria-hidden="true"></span><span class="presence-pill-label">READY FOR NEW WORKS</span></span>
       <small id="dispTag">Graphic &amp; Album Design</small>
     </div>
     <div class="photo-box" id="dispPhotoBox" style="display:none"><img class="photo" id="dispPhoto" style="display:none"></div>
@@ -1831,6 +1872,7 @@
     <span class="hint" style="margin:0;font-size:.68rem;opacity:.7">→ Status Board Uncollected box</span>
   </div>
   <input type="hidden" id="savedStudioNamesData" value="[]">
+  <div class="studio-order-form-compact" aria-label="Compact Add Studio Order form">
   <div class="row"><input type="text" id="studioNameInput" list="savedStudioNamesDatalist" placeholder="Studio or client name" style="flex:2"><datalist id="savedStudioNamesDatalist"></datalist></div>
   <input type="hidden" id="studioWorkInput"><input type="hidden" id="studioSheetInput"><input type="hidden" id="studioSheetsInput"><input type="hidden" id="studioStatusInput" value="progress">
   <datalist id="workTypeList"><option value="Wedding"><option value="Pre-Wedding"><option value="Birthday"><option value="Aarthi"><option value="Naming Ceremony"><option value="House Warming Ceremony"><option value="Saree Ceremony"><option value="Baby Shower"><option value="Digital Paintings"><option value="Logo Designs"><option value="AI Works"><option value="Muhurtha"><option value="Reception"></datalist>
@@ -1904,6 +1946,7 @@
     <div style="flex:0 0 auto;text-align:center"><input type="color" id="scDue" value="#fca5a5" style="width:36px;height:32px;border:1px solid var(--panel-border);border-radius:6px;background:none;cursor:pointer;"><div style="font-size:.55rem;opacity:.7">Due</div></div>
     <div style="flex:0 0 auto;text-align:center"><input type="color" id="scDate" value="#fcd34d" style="width:36px;height:32px;border:1px solid var(--panel-border);border-radius:6px;background:none;cursor:pointer;"><div style="font-size:.55rem;opacity:.7">Date</div></div>
     <div style="flex:0 0 auto;text-align:center"><input type="color" id="scAmt" value="#fde047" style="width:36px;height:32px;border:1px solid var(--panel-border);border-radius:6px;background:none;cursor:pointer;"><div style="font-size:.55rem;opacity:.7">Amount</div></div>
+  </div>
   </div>
   <div class="row" style="margin-top:8px">
     <input type="text" id="studioSearch" placeholder="🔍 Search studio..." oninput="clearTimeout(window._rsT);window._rsT=setTimeout(renderStudios,300)" style="flex:1">
@@ -2498,7 +2541,28 @@
   function studioTotalSheets(st){const a=getStudioAlbums(st);return a.length?studioAlbumsSheetTotal(a):Math.max(0,parseInt(st&&st.sheets,10)||0);}
   function studioCompletedSheets(st){const a=getStudioAlbums(st);if(a.length)return a.reduce((n,x)=>n+(['done','delivered'].includes(x.stage)?Math.max(0,parseInt(x.sheets,10)||0):0),0);return (st&&(st.status==='done'||st.status==='delivered'||st.delivery==='delivered'))?studioTotalSheets(st):0;}
   function syncStudioLegacyAlbumFields(st){if(!st||typeof st!=='object')return [];const albums=getStudioAlbums(st);st.albums=albums;const first=albums.find(isStudioAlbumFilled)||albums[0];st.work=first?first.program:'';st.sheet=first?first.size:'';st.sheets=String(studioAlbumsSheetTotal(albums));if(first)st.status=first.stage;return albums;}
-  function studioAlbumSummaryMarkup(st,safeFn){const safe=safeFn||((v)=>esc(String(v||''))),albums=getStudioAlbums(st).filter(isStudioAlbumFilled),total=studioAlbumsSheetTotal(albums),classic=getSelectedPublicBoardTheme()==='classic-phoenix-ribbon';return '<div class="studio-album-summary"><div class="studio-album-totals">Total Albums: '+albums.length+'&nbsp;&nbsp;|&nbsp;&nbsp;Total Sheets: '+total+'</div>'+(albums.length?'<div class="studio-album-list">'+albums.map((a,i)=>{const stageLabel=(STUDIO_ALBUM_STAGES.find(x=>x[0]===a.stage)||[])[1]||a.stage;if(classic){const animateOtherRibbons=areOtherStageRibbonsAnimated(),blinkStageText=getStageTextBlinkMode(a.stage)==='blink',stageLabelClass='studio-stage-ribbon-label stage-inner-text'+(blinkStageText?' stage-text-blinking goldCardBoxBlink':(a.stage!=='progress'&&animateOtherRibbons?' animate-stage-text':'')),ribbonClass='studio-album-ribbon studio-stage-ribbon '+(a.stage==='progress'?'stage-ribbon-active':'stage-ribbon-'+a.stage);const ribbon=({done:['#16a34a','#065f46'],delivered:['#16a34a','#065f46'],print:['#0284c7','#0f172a'],pending:['#6d28d9','#1e1b4b'],hold:['#b45309','#451a03'],progress:['#dc2626','#7f1d1d'],notdelivered:['#be123c','#4c0519'],uncollected:['#be123c','#4c0519']})[a.stage]||['#be123c','#4c0519'];return '<div class="studio-album-classic-row" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px 5px;border-bottom:1px solid rgba(148,163,184,.22);"><div class="studio-album-classic-details" style="display:grid;gap:5px;min-width:150px;flex:1 1 180px;color:#1f2937;font-size:.78rem;font-weight:700;line-height:1.4;"><span><b>Album Size:</b> '+safe(a.size||'—')+'</span><span><b>No. of Sheets:</b> '+safe(a.sheets||'0')+' sht</span><span><b>Program:</b> '+safe(a.program||'—')+'</span></div><span class="'+ribbonClass+'" style="position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:132px;padding:9px 15px;border:1px solid rgba(255,255,255,.45);border-left:5px solid rgba(255,255,255,.8);border-radius:2px 8px 8px 2px;background:linear-gradient(180deg,'+ribbon[0]+','+ribbon[1]+');box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -4px 5px rgba(0,0,0,.28),0 3px 4px rgba(0,0,0,.25)!important;color:#fff;font-size:.78rem;font-weight:950;letter-spacing:.02em;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.45);"><span data-stage-blink-key="'+a.stage+'" class="'+stageLabelClass+'">'+safe(stageLabel)+'</span>'+(a.stage==='progress'?'<span class="stage-working-pulse">⚡ WORKING</span>':'')+'</span></div>';}const color=studioAlbumStageColor(a.stage),textClass='stage-inner-text'+(getStageTextBlinkMode(a.stage)==='blink'?' stage-text-blinking goldCardBoxBlink':(a.stage!=='progress'&&areOtherStageRibbonsAnimated()?' animate-stage-text':''));return '<div class="studio-album-display-row">'+(i+1)+'. '+safe(a.program||'—')+'&nbsp;&nbsp;•&nbsp;&nbsp;Size: '+safe(a.size||'—')+'&nbsp;&nbsp;•&nbsp;&nbsp;Sheets: '+safe(a.sheets||'0')+'&nbsp;&nbsp;•&nbsp;&nbsp;<span class="studio-album-stage-pill" style="display:inline-flex;align-items:center;padding:2px 8px;border:1px solid '+color+';border-radius:999px;background:'+color+'33;color:#fff;font-size:.68rem;font-weight:900;line-height:1.3;white-space:nowrap;vertical-align:middle;"><span data-stage-blink-key="'+a.stage+'" class="'+textClass+'">'+safe(stageLabel)+'</span></span></div>';}).join('')+'</div>':'')+'</div>'; }
+  function studioAlbumSummaryMarkup(st,safeFn){
+    const safe=safeFn||((v)=>esc(String(v||''))),albums=getStudioAlbums(st).filter(isStudioAlbumFilled),total=studioAlbumsSheetTotal(albums),classic=getSelectedPublicBoardTheme()==='classic-phoenix-ribbon';
+    const rows=albums.map((a,i)=>{
+      const stageLabel=(STUDIO_ALBUM_STAGES.find(x=>x[0]===a.stage)||[])[1]||a.stage;
+      const textClass='stage-inner-text'+(getStageTextBlinkMode(a.stage)==='blink'?' stage-text-blinking goldCardBoxBlink':(a.stage!=='progress'&&areOtherStageRibbonsAnimated()?' animate-stage-text':''));
+      let ribbonMarkup;
+      if(classic){
+        const blinkStageText=getStageTextBlinkMode(a.stage)==='blink',stageLabelClass='studio-stage-ribbon-label stage-inner-text'+(blinkStageText?' stage-text-blinking goldCardBoxBlink':(a.stage!=='progress'&&areOtherStageRibbonsAnimated()?' animate-stage-text':'')),ribbonClass='studio-album-ribbon studio-stage-ribbon '+(a.stage==='progress'?'stage-ribbon-active':'stage-ribbon-'+a.stage),ribbon=({done:['#16a34a','#065f46'],delivered:['#16a34a','#065f46'],print:['#0284c7','#0f172a'],pending:['#6d28d9','#1e1b4b'],hold:['#b45309','#451a03'],progress:['#dc2626','#7f1d1d'],notdelivered:['#be123c','#4c0519'],uncollected:['#be123c','#4c0519']})[a.stage]||['#be123c','#4c0519'];
+        ribbonMarkup='<span class="'+ribbonClass+'" style="position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:132px;padding:9px 15px;border:1px solid rgba(255,255,255,.45);border-left:5px solid rgba(255,255,255,.8);border-radius:2px 8px 8px 2px;background:linear-gradient(180deg,'+ribbon[0]+','+ribbon[1]+');box-shadow:inset 0 1px 0 rgba(255,255,255,.58),inset 0 -4px 5px rgba(0,0,0,.28),0 3px 4px rgba(0,0,0,.25)!important;color:#fff;font-size:.78rem;font-weight:950;letter-spacing:.02em;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.45);"><span data-stage-blink-key="'+a.stage+'" class="'+stageLabelClass+'">'+safe(stageLabel)+'</span>'+(a.stage==='progress'?'<span class="stage-working-pulse">⚡ WORKING</span>':'')+'</span>';
+      }else{
+        const color=studioAlbumStageColor(a.stage);
+        ribbonMarkup='<span class="studio-album-stage-pill" style="display:inline-flex;align-items:center;padding:4px 10px;border:1px solid '+color+';border-radius:999px;background:'+color+'33;color:#fff;font-size:.72rem;font-weight:900;line-height:1.3;white-space:nowrap;"><span data-stage-blink-key="'+a.stage+'" class="'+textClass+'">'+safe(stageLabel)+'</span></span>';
+      }
+      const classicCell=classic?' studio-album-classic-details':'';
+      return '<div class="studio-album-grid-row'+(classic?' studio-album-classic-row':'')+'" data-album-index="'+(i+1)+'">'+
+        '<span class="studio-album-grid-cell studio-album-size'+classicCell+'"><small>Album Size</small><b>'+safe(a.size||'—')+'</b></span>'+
+        '<span class="studio-album-grid-cell studio-album-sheets'+classicCell+'"><small>Sheets</small><b>'+safe(a.sheets||'0')+'</b></span>'+
+        '<span class="studio-album-grid-cell studio-album-program'+classicCell+'"><small>Event / Program</small><b>'+safe(a.program||'—')+'</b></span>'+
+        '<span class="studio-album-status">'+ribbonMarkup+'</span></div>';
+    }).join('');
+    return '<div class="studio-album-summary"><div class="studio-album-totals">Total Albums: '+albums.length+'&nbsp;&nbsp;|&nbsp;&nbsp;Total Sheets: '+total+'</div>'+(rows?'<div class="studio-album-list">'+rows+'</div>':'')+'</div>';
+  }
   function isStudioDelivered(st){const first=getStudioAlbums(st).find(isStudioAlbumFilled);return !!st&&(String(st.status||'')==='delivered'||!!(first&&first.stage==='delivered')||(st.status!=='notdelivered'&&String(st.delivery||'').toLowerCase()==='delivered')||!!String(st.actualDeliveryDate||'').trim());}
   function isStudioNotDelivered(st){const first=getStudioAlbums(st).find(isStudioAlbumFilled);return !!st&&(String(st.status||'')==='notdelivered'||!!(first&&first.stage==='notdelivered')||(st.status!=='delivered'&&String(st.delivery||'').toLowerCase()==='notdelivered'));}
   function getStudioBoardStage(st){if(isStudioNotDelivered(st))return 'notdelivered';if(isStudioDelivered(st))return 'delivered';const first=getStudioAlbums(st).find(isStudioAlbumFilled);const stage=first?first.stage:String(st&&st.status||'');return ['progress','hold','pending','print','done','uncollected'].includes(stage)?stage:'progress';}
@@ -4427,7 +4491,7 @@
       '<label>Work Started Date<input type="text" class="flatpickr-date" aria-label="Work Started Date for '+esc(st.name)+'" value="'+esc(st.start||'')+'" onchange="setStudioInlineField('+i+',\'start\',this.value)" readonly placeholder="📅 Click to pick date" data-flatpickr onclick="try{this.showPicker()}catch(e){}" onfocus="try{this.showPicker()}catch(e){}"></label>'+
       '<label>Exp. Delivery Date<input type="text" class="flatpickr-date" aria-label="Exp. Delivery Date for '+esc(st.name)+'" value="'+esc(st.due||'')+'" onchange="setStudioInlineField('+i+',\'due\',this.value)" readonly placeholder="📅 Click to pick date" data-flatpickr onclick="try{this.showPicker()}catch(e){}" onfocus="try{this.showPicker()}catch(e){}"></label>'+
       '<label>Actual Delivery Date<input type="text" class="flatpickr-date" aria-label="Actual Delivery Date for '+esc(st.name)+'" value="'+esc(st.actualDeliveryDate||'')+'" onchange="setStudioInlineField('+i+',\'actualDeliveryDate\',this.value)" readonly placeholder="📅 Click to pick date" data-flatpickr onclick="try{this.showPicker()}catch(e){}" onfocus="try{this.showPicker()}catch(e){}"></label>'+
-      '<label>Work Stage<select aria-label="Work stage for '+esc(st.name)+'" onchange="setStatus('+i+',this.value)">'+stages.map(x=>'<option value="'+x[0]+'" '+(stage===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label></div><button type="button" class="studio-mobile-stage-toggle" aria-label="One tap stage toggle for '+esc(st.name)+'" onclick="quickToggleStudioStage('+i+')">1-Tap Stage Toggle · '+esc(stages.find(x=>x[0]===stage)?.[1]||'Stage')+'</button>'+getStudioAlbumEditorMarkup(st,i);
+      '<label>Work Stage<select aria-label="Work stage for '+esc(st.name)+'" onchange="setStatus('+i+',this.value)">'+stages.map(x=>'<option value="'+x[0]+'" '+(stage===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label></div><button type="button" class="studio-mobile-stage-toggle" aria-label="One tap stage toggle for '+esc(st.name)+'" onclick="quickToggleStudioStage('+i+')">1-Tap Stage Toggle · '+esc(stages.find(x=>x[0]===stage)?.[1]||'Stage')+'</button><div class="studio-card-album-quick"><button type="button" class="studio-add-album-card-btn" aria-label="Add an album to '+escAttr(st.name)+'" onclick="addStudioAlbum('+i+')">+ Add Album</button></div>'+getStudioAlbumEditorMarkup(st,i);
   }
   function setStudioInlineField(i,field,value){if(!document.body.classList.contains('admin-unlocked')||!studios[i]||!['prio','start','due','actualDeliveryDate'].includes(field))return;const st=studios[i];st[field]=['start','due','actualDeliveryDate'].includes(field)?normalizePickerDate(value):String(value||'');if(field==='blinkEffect')st.blinkEffectExplicit=true;if(field==='actualDeliveryDate'&&st.actualDeliveryDate){st.delivery='delivered';st.status='delivered';}saveStudios();renderStudios();refreshStatusBoardIfOpen();}
   function readStudioForm(){
@@ -5766,6 +5830,6 @@ function renderSvcDisplay(){
   <div class="admin-modal-card"><h2 id="adminPinTitle">🔐 Admin access</h2><p>Enter the Admin PIN to show editor and status panels. The latest Firebase display is fetched before unlocking.</p><input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Admin PIN" onkeydown="if(event.key==='Enter')submitAdminPin()"><p id="adminPinSyncStatus" class="hint" aria-live="polite"></p><div class="admin-modal-actions"><button type="button" onclick="submitAdminPin()">Unlock</button><button type="button" class="ghost" onclick="document.getElementById('adminPinModal').classList.remove('show')">Cancel</button></div><p class="hint">PIN hiding is a client-side convenience, not strong security. Protect sensitive data with Firebase rules and hosting access controls.</p></div>
 </div>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5de5c7c5ce93ae3',t:'MTc5NTI1MDEyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5de5c7c5ce93ae3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ac8f850b98a914',t:'MTc5NzQxMjI4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ac8f850b98a914',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70792177d3f0553',t:'MTc5ODM2NjU5NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70792177d3f0553',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a708d5617bca2f2a',t:'MTc5ODM3OTgzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a708d5617bca2f2a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
