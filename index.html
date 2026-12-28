@@ -1492,11 +1492,44 @@
       word-break: normal !important;
       overflow-wrap: break-word !important;
     }
-    #studioStatusAdminPanel input[type="text"],
-    #studioStatusAdminPanel input[type="number"],
-    #studioStatusAdminPanel select,
+    #studioStatusAdminPanel input:not([type="checkbox"]):not([type="color"]),
+    #studioStatusAdminPanel select {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
     #studioStatusAdminPanel button {
       max-width: 100% !important;
+    }
+    #studioStatusAdminPanel .album-editor-row,
+    #studioStatusAdminPanel .album-program-size-sheets-row,
+    #studioStatusAdminPanel .album-size-sheets-row,
+    #studioStatusAdminPanel .album-program-picker,
+    #studioStatusAdminPanel .album-editor-field {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    #studioStatusAdminPanel .row:has(input[type="color"]),
+    #studioStatusAdminPanel #studioColorsRow[style*="display: flex"] {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 8px !important;
+      align-items: center !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    #studioStatusAdminPanel .row:has(input[type="color"]) > div,
+    #studioStatusAdminPanel #studioColorsRow[style*="display: flex"] > div {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
     }
     #studioStatusAdminPanel .album-program-size-sheets-row {
       display: grid !important;
