@@ -1425,7 +1425,7 @@
   .studio-album-priority-days-pill.priority-days-relaxed{color:#e2e8f0;background:linear-gradient(110deg,#0f766e,#334155);border-color:#94a3b8;}
   .album-editor-row{grid-template-columns:minmax(140px,1.4fr) minmax(100px,1fr) minmax(78px,.7fr) minmax(130px,1fr) minmax(155px,1.25fr) 38px;}
   .studio-album-admin .album-editor-row{grid-template-columns:minmax(110px,1.35fr) minmax(90px,.95fr) minmax(68px,.65fr) minmax(118px,1fr) minmax(145px,1.2fr) 36px;}
-  .album-size-sheets-row{display:contents;}
+  .album-program-size-sheets-row,.album-size-sheets-row{display:contents;}
   .studio-album-size-sheets{display:contents;}
   @media(max-width:768px){
     .studio-album-grid-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"specs program" "status priority"!important;align-items:center!important;gap:7px 10px!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:visible!important;overflow-y:visible!important;padding:8px 8px!important;box-sizing:border-box!important;}
@@ -1498,15 +1498,38 @@
     #studioStatusAdminPanel button {
       max-width: 100% !important;
     }
-    #studioStatusAdminPanel .album-editor-row .album-size-sheets-row {
+    #studioStatusAdminPanel .album-program-size-sheets-row {
       display: grid !important;
-      grid-template-columns: 1fr 90px !important;
+      grid-template-columns: 1fr 75px !important;
       gap: 8px !important;
       width: 100% !important;
       max-width: 100% !important;
       min-width: 0 !important;
       box-sizing: border-box !important;
       grid-column: 1 / -1 !important;
+    }
+    #studioStatusAdminPanel .album-program-size-sheets-row > .album-editor-field:first-child {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+    }
+    #studioStatusAdminPanel .album-program-size-sheets-row .album-program-picker {
+      display: grid !important;
+      grid-template-columns: 1fr 75px !important;
+      gap: 8px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    #studioStatusAdminPanel .album-program-size-sheets-row .program-select,
+    #studioStatusAdminPanel .album-program-size-sheets-row .program-custom-input {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    #studioStatusAdminPanel .album-program-size-sheets-row .album-size-sheets-row {
+      display: contents !important;
     }
     #studioStatusAdminPanel .album-size-sheets-row > .album-editor-field:nth-child(2) input {
       width: 100% !important;
@@ -4678,9 +4701,9 @@
   function albumProgramPickerMarkup(program,changeHandler,customHandler){const value=cleanProgramLabel(program||''),known=STUDIO_PROGRAM_OPTIONS.includes(value),selected=known?value:(value?STUDIO_CUSTOM_PROGRAM_VALUE:''),customValue=known?'':value,isStudio=String(changeHandler||'').indexOf('toggleStudioAlbumProgram')===0,indices=String(changeHandler||'').match(/toggleStudioAlbumProgram\(this,(\d+),(\d+)\)/),studioIndex=isStudio&&indices?indices[1]:'',albumIndex=isStudio&&indices?indices[2]:'',selectChange=isStudio?'onchange="toggleStudioAlbumProgram(this,'+studioIndex+','+albumIndex+')"':'onchange="syncNewOrderAlbumSummary()"',customEvents=isStudio?'onchange="commitStudioAlbumCustomProgram(this,'+studioIndex+','+albumIndex+')"':'oninput="syncNewOrderAlbumSummary()" onchange="syncNewOrderAlbumSummary()"',options='<option value="" '+(!selected?'selected':'')+'>Select Program</option>'+STUDIO_PROGRAM_OPTIONS.map(option=>'<option value="'+escAttr(option)+'" '+(selected===option?'selected':'')+'>'+esc(option)+'</option>').join('')+'<option value="'+STUDIO_CUSTOM_PROGRAM_VALUE+'" '+(selected===STUDIO_CUSTOM_PROGRAM_VALUE?'selected':'')+'>'+STUDIO_CUSTOM_PROGRAM_LABEL+'</option>';return '<div class="album-program-picker" data-picker-kind="'+(isStudio?'studio':'new')+'" data-studio-index="'+studioIndex+'" data-album-index="'+albumIndex+'"><select class="program-select" data-album-field="programChoice" aria-label="Album program" '+selectChange+'>'+options+'</select><input type="text" class="program-custom-input" data-album-field="programCustom" value="'+escAttr(customValue)+'" placeholder="Custom program name (optional)" aria-label="Custom program name" '+customEvents+'></div>'; }
   function albumStageOptions(selected){return STUDIO_ALBUM_STAGES.map(x=>'<option value="'+x[0]+'" '+(normalizeAlbumStage(selected)===x[0]?'selected':'')+'>'+x[1]+'</option>').join('');}
   function newOrderAlbumRowMarkup(album){const a=album||{};return '<div class="album-editor-row new-album-row">'+
-    '<label class="album-editor-field">Program'+albumProgramPickerMarkup(a.program,'','syncNewOrderAlbumSummary()')+'</label>'+ 
+    '<div class="album-program-size-sheets-row"><label class="album-editor-field">Program'+albumProgramPickerMarkup(a.program,'','syncNewOrderAlbumSummary()')+'</label>'+ 
     '<div class="album-size-sheets-row"><label class="album-editor-field">Album Size<input type="text" list="sheetSizes" data-album-field="size" value="'+escAttr(a.size||'')+'" placeholder="12x36" oninput="syncNewOrderAlbumSummary()"></label>'+ 
-    '<label class="album-editor-field">Sheets<input type="number" min="0" data-album-field="sheets" value="'+escAttr(a.sheets||'')+'" placeholder="0" oninput="syncNewOrderAlbumSummary()"></label></div>'+ 
+    '<label class="album-editor-field">Sheets<input type="number" min="0" data-album-field="sheets" value="'+escAttr(a.sheets||'')+'" placeholder="0" oninput="syncNewOrderAlbumSummary()"></label></div></div>'+ 
     '<label class="album-editor-field">Album Stage<select data-album-field="stage" onchange="syncNewOrderAlbumSummary()">'+albumStageOptions(a.stage||'progress')+'</select></label>'+ 
     '<label class="album-editor-field">Priority / Days<select data-album-field="priorityDays" onchange="syncNewOrderAlbumSummary()">'+albumPriorityDaysOptions(a.priorityDays||'normal')+'</select></label>'+ 
     '<button type="button" class="album-remove" title="Remove album row" aria-label="Remove album" onclick="removeNewOrderAlbumRow(this)">✕</button></div>';}
@@ -4691,9 +4714,9 @@
   function removeNewOrderAlbumRow(button){const row=button&&button.closest('.new-album-row');if(!row)return;row.remove();syncNewOrderAlbumSummary();}
   function initNewOrderAlbumRows(){if(!document.getElementById('newAlbumRows'))return;if(!document.getElementById('newAlbumRows').children.length)setNewOrderAlbumRows([{stage:'progress'}]);}
   function studioAlbumAdminRowMarkup(album,i,j){const a=album||{};return '<div class="album-editor-row studio-album-admin-row">'+
-    '<label class="album-editor-field">Program'+albumProgramPickerMarkup(a.program,'toggleStudioAlbumProgram(this,'+i+','+j+')','commitStudioAlbumCustomProgram(this,'+i+','+j+')')+'</label>'+ 
+    '<div class="album-program-size-sheets-row"><label class="album-editor-field">Program'+albumProgramPickerMarkup(a.program,'toggleStudioAlbumProgram(this,'+i+','+j+')','commitStudioAlbumCustomProgram(this,'+i+','+j+')')+'</label>'+ 
     '<div class="album-size-sheets-row"><label class="album-editor-field">Album Size<input type="text" list="sheetSizes" value="'+escAttr(a.size||'')+'" onchange="updateStudioAlbumField('+i+','+j+',\'size\',this.value)"></label>'+ 
-    '<label class="album-editor-field">Sheets<input type="number" min="0" value="'+escAttr(a.sheets||'')+'" onchange="updateStudioAlbumField('+i+','+j+',\'sheets\',this.value)"></label></div>'+ 
+    '<label class="album-editor-field">Sheets<input type="number" min="0" value="'+escAttr(a.sheets||'')+'" onchange="updateStudioAlbumField('+i+','+j+',\'sheets\',this.value)"></label></div></div>'+ 
     '<label class="album-editor-field">Album Stage<select onchange="updateStudioAlbumField('+i+','+j+',\'stage\',this.value)">'+albumStageOptions(a.stage||'progress')+'</select></label>'+ 
     '<label class="album-editor-field">Priority / Days<select aria-label="Priority and estimated days for album '+(j+1)+'" onchange="updateStudioAlbumField('+i+','+j+',\'priorityDays\',this.value)">'+albumPriorityDaysOptions(a.priorityDays||'normal')+'</select></label>'+ 
     '<button type="button" class="album-remove" title="Remove album row" aria-label="Remove album" data-studio-album-remove="'+i+':'+j+'">✕</button></div>';}
@@ -6057,6 +6080,6 @@ function renderSvcDisplay(){
   <div class="admin-modal-card"><h2 id="adminPinTitle">🔐 Admin access</h2><p>Enter the Admin PIN to show editor and status panels. The latest Firebase display is fetched before unlocking.</p><input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Admin PIN" onkeydown="if(event.key==='Enter')submitAdminPin()"><p id="adminPinSyncStatus" class="hint" aria-live="polite"></p><div class="admin-modal-actions"><button type="button" onclick="submitAdminPin()">Unlock</button><button type="button" class="ghost" onclick="document.getElementById('adminPinModal').classList.remove('show')">Cancel</button></div><p class="hint">PIN hiding is a client-side convenience, not strong security. Protect sensitive data with Firebase rules and hosting access controls.</p></div>
 </div>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5de5c7c5ce93ae3',t:'MTc5NTI1MDEyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5de5c7c5ce93ae3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ac8f850b98a914',t:'MTc5NzQxMjI4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ac8f850b98a914',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70fca9a8b72a292',t:'MTc5ODQ1Mjc5Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70fca9a8b72a292',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70fd357eb4fa292',t:'MTc5ODQ1MzE1NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70fd357eb4fa292',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
