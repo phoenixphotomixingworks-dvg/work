@@ -1481,17 +1481,16 @@
 
   }
   @media (max-width: 768px) {
-    #studioStatusAdminPanel * {
-      min-width: 0 !important;
+    #studioStatusAdminPanel,
+    #studioStatusAdminPanel form,
+    #studioStatusAdminPanel fieldset {
+      width: 100% !important;
+      max-width: 100% !important;
       box-sizing: border-box !important;
+      overflow-x: hidden !important;
     }
-    #studioStatusAdminPanel label,
-    #studioStatusAdminPanel span,
-    #studioStatusAdminPanel p {
-      white-space: normal !important;
-      word-break: normal !important;
-      overflow-wrap: break-word !important;
-    }
+
+    /* Keep every input and select strictly inside its card border */
     #studioStatusAdminPanel input:not([type="checkbox"]):not([type="color"]),
     #studioStatusAdminPanel select {
       width: 100% !important;
@@ -1499,90 +1498,14 @@
       min-width: 0 !important;
       box-sizing: border-box !important;
     }
-    #studioStatusAdminPanel button {
-      max-width: 100% !important;
-    }
-    #studioStatusAdminPanel .album-editor-row,
-    #studioStatusAdminPanel .album-program-size-sheets-row,
-    #studioStatusAdminPanel .album-size-sheets-row,
-    #studioStatusAdminPanel .album-program-picker,
-    #studioStatusAdminPanel .album-editor-field {
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      overflow: hidden !important;
-      box-sizing: border-box !important;
-    }
-    #studioStatusAdminPanel .row:has(input[type="color"]),
-    #studioStatusAdminPanel #studioColorsRow[style*="display: flex"] {
+
+    /* Compact 3-column grid for color picker rows */
+    #studioStatusAdminPanel div:has(> label > input[type="color"]),
+    #studioStatusAdminPanel div:has(> div > input[type="color"]) {
       display: grid !important;
       grid-template-columns: repeat(3, 1fr) !important;
       gap: 8px !important;
-      align-items: center !important;
       width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      box-sizing: border-box !important;
-    }
-    #studioStatusAdminPanel .row:has(input[type="color"]) > div,
-    #studioStatusAdminPanel #studioColorsRow[style*="display: flex"] > div {
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      box-sizing: border-box !important;
-    }
-    #studioStatusAdminPanel .album-program-size-sheets-row {
-      display: grid !important;
-      grid-template-columns: 1fr 75px !important;
-      gap: 8px !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      box-sizing: border-box !important;
-      grid-column: 1 / -1 !important;
-    }
-    #studioStatusAdminPanel .album-program-size-sheets-row > .album-editor-field:first-child {
-      grid-column: 1 / -1 !important;
-      width: 100% !important;
-    }
-    #studioStatusAdminPanel .album-program-size-sheets-row .album-program-picker {
-      display: grid !important;
-      grid-template-columns: 1fr 75px !important;
-      gap: 8px !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-    }
-    #studioStatusAdminPanel .album-program-size-sheets-row .program-select,
-    #studioStatusAdminPanel .album-program-size-sheets-row .program-custom-input {
-      grid-column: 1 / -1 !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      box-sizing: border-box !important;
-    }
-    #studioStatusAdminPanel .album-program-size-sheets-row .album-size-sheets-row {
-      display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-      grid-column: 1 / -1 !important;
-    }
-    #studioStatusAdminPanel .album-program-size-sheets-row .album-size-sheets-row > .album-editor-field,
-    #studioStatusAdminPanel .album-program-size-sheets-row .album-size-sheets-row > .album-editor-field input {
-      display: block !important;
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      margin-bottom: 8px !important;
-      box-sizing: border-box !important;
-    }
-    #studioStatusAdminPanel .album-size-sheets-row > .album-editor-field:nth-child(2) input {
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important;
-      box-sizing: border-box !important;
-      text-align: center !important;
     }
   }
 </style>
@@ -6127,5 +6050,5 @@ function renderSvcDisplay(){
 </div>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5de5c7c5ce93ae3',t:'MTc5NTI1MDEyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5de5c7c5ce93ae3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ac8f850b98a914',t:'MTc5NzQxMjI4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ac8f850b98a914',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a711014f1a4290dd',t:'MTc5ODQ2NTUyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a711014f1a4290dd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
